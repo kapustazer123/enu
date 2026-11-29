@@ -17,6 +17,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    // Версия деплоя не требует базы — отвечаем до инициализации D1
+    if (url.pathname === '/api/version') return json({ version: env.CF_VERSION_METADATA?.id || null });
     try {
       if (!env.DB) return json({ error: 'База данных не подключена' }, 503);
       schemaReady ??= env.DB.batch(SCHEMA.map((sql) => env.DB.prepare(sql))).catch((e) => { schemaReady = null; throw e; });

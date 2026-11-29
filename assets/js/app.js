@@ -110,6 +110,28 @@ auth.onChange((user) => {
 });
 setSummaryProvider(summaryForRating);
 
+// Автообновление: если пока вкладка была в фоне вышла новая версия сайта — перезагружаемся
+// (мобильный Safari держит вкладки в памяти и иначе показывает старую версию)
+let siteVersion = null;
+let hiddenAt = 0;
+async function checkVersion() {
+  try {
+    const r = await fetch('/api/version', { cache: 'no-store' });
+    if (!r.ok) return;
+    const { version } = await r.json();
+    if (!version) return;
+    if (siteVersion && version !== siteVersion) location.reload();
+    siteVersion = version;
+  } catch { /* офлайн или локальный сервер без API */ }
+}
+checkVersion();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') hiddenAt = Date.now();
+  else if (Date.now() - hiddenAt > 30000) checkVersion();
+});
+window.addEventListener('pageshow', (e) => { if (e.persisted) checkVersion(); });
+setInterval(() => { if (document.visibilityState === 'visible') checkVersion(); }, 10 * 60 * 1000);
+
 window.addEventListener('hashchange', router);
 drawAccountLink(null);
 auth.init().finally(() => { if (!renderId) router(); });
