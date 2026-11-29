@@ -38,6 +38,7 @@ export function weekHTML(s, w, { tt, current, compact = false } = {}) {
         <span class="wk-num mono">${String(w.week).padStart(2, '0')}</span>
         <span class="small muted mono">${esc(weekRange(tt, w.week))}</span>
         ${state === 'now' ? '<span class="hl small">эта неделя</span>' : ''}
+        ${current != null && w.week === current + 1 ? '<span class="tag">следующая неделя</span>' : ''}
         ${w.control ? `<span class="tag warn">${esc(w.control.length > 60 ? 'контроль' : w.control)}</span>` : ''}
       </div>
       ${w.control && w.control.length > 60 ? `<div class="small" style="margin:0 0 var(--s2)">${md(w.control)}</div>` : ''}

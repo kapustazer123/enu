@@ -13,6 +13,7 @@ export async function renderSubject(app, id) {
   const [st, linkData, plan, tt] = await Promise.all([subjectStats(s), getLessonLinks(), getWeeks(s).catch(() => null), getTimetable().catch(() => null)]);
   const curWeek = currentWeekNumber(tt);
   const thisWeek = plan && curWeek ? plan.weeks.find((w) => w.week === curWeek) : null;
+  const nextWeek = plan && curWeek ? plan.weeks.find((w) => w.week === curWeek + 1) : null;
   const myLinks = linkData.links.filter((l) => l.subject === s.id).sort((a, b) => dayIndex(a.day) - dayIndex(b.day) || a.start.localeCompare(b.start));
   const days = daysUntil(s.exam?.date);
   const weakCount = Object.values(store.allAnswerStats(s.id)).filter(isWeak).length;
@@ -42,8 +43,9 @@ export async function renderSubject(app, id) {
     </section>` : ''}
 
     ${thisWeek ? `<section class="section this-week">
-      <div class="section-head" style="border-bottom:0"><h2>На этой неделе</h2><span class="aside"><a href="#/s/${esc(s.id)}/weeks">весь план по неделям</a></span></div>
+      <div class="section-head" style="border-bottom:0"><h2>${nextWeek ? 'Эта и следующая неделя' : 'На этой неделе'}</h2><span class="aside"><a href="#/s/${esc(s.id)}/weeks">весь план по неделям</a></span></div>
       ${weekHTML(s, thisWeek, { tt, current: curWeek, compact: true })}
+      ${nextWeek ? weekHTML(s, nextWeek, { tt, current: curWeek, compact: true }) : ''}
     </section>` : ''}
 
     <section class="section">

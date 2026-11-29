@@ -493,7 +493,7 @@ h1, h2, .big, .row > .grow, details.qa summary .grow, .summary > *, .section-hea
 .wk-title { font-weight: 600; line-height: 1.4; }
 .wk-cell .check-field { min-height: 32px; margin-top: var(--s1); }
 .this-week { margin-top: var(--s7); }
-.this-week .wk { border-top: 1px solid var(--ink); }
+.this-week .wk:first-of-type { border-top: 1px solid var(--ink); }
 @media (max-width: 720px) {
   .wk-grid { grid-template-columns: 1fr; gap: var(--s4); }
   .wk-cell .check-field { min-height: 44px; }
