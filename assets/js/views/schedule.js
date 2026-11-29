@@ -1,22 +1,6 @@
 import { getAllSubjects } from '../content.js';
-import { esc, formatDate, daysUntil, daysShort, parseDate } from '../utils.js';
-
-const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-
-function range(start, end) {
-  const a = parseDate(start), b = parseDate(end || start);
-  if (!a) return '—';
-  if (!b || +a === +b) return `${a.getDate()} ${MONTHS[a.getMonth()]}`;
-  if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) return `${a.getDate()}–${b.getDate()} ${MONTHS[b.getMonth()]}`;
-  return `${a.getDate()} ${MONTHS[a.getMonth()]} – ${b.getDate()} ${MONTHS[b.getMonth()]}${a.getFullYear() !== b.getFullYear() ? ` ${b.getFullYear()}` : ''}`;
-}
-
-function rangeStatus(start, end) {
-  const s = daysUntil(start), e = daysUntil(end || start);
-  if (e != null && e < 0) return 'прошло';
-  if (s != null && s <= 0) return '<span class="hl">идёт сейчас</span>';
-  return daysShort(s);
-}
+import { esc, formatDate, daysUntil, daysShort, parseDate, formatRange as range, rangeStatus } from '../utils.js';
+import { midtermRowsHTML } from './midterms.js';
 
 function calendarHTML(calendar) {
   if (!calendar?.length) return '';
@@ -74,6 +58,7 @@ export async function renderSchedule(app) {
         </tr>`;
       }).join('')}</tbody>
     </table></div>` : '<div class="empty">Даты пока не добавлены. Укажите <code>exam.date</code> в <code>subject.json</code> предмета.</div>'}
+    ${midtermRowsHTML(subjects)}
     ${calendarHTML(portal.calendar)}
   `;
 }

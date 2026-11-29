@@ -61,5 +61,25 @@
   ],
   "flashcards": "flashcards.json",
   "weeks": "weeks.json",
+  "midterms": [
+    {
+      "name": "Рубежный контроль 1",
+      "week": 7,
+      "start": "2026-10-12",
+      "end": "2026-10-17",
+      "form": "Показ комплекса утренней гигиенической гимнастики",
+      "details": "Choose and demonstrate a morning hygienic gymnastics complex on your own (syllabus, week 7). A sample 10-exercise complex is in topic 5.",
+      "source": "syllabus"
+    },
+    {
+      "name": "Рубежный контроль 2",
+      "week": 15,
+      "start": "2026-12-07",
+      "end": "2026-12-12",
+      "form": "Сдача нормативов",
+      "details": "Fitness standards (syllabus, week 15). The syllabus does not list the values — ask the teacher. Preparation plan: topic 8.",
+      "source": "syllabus"
+    }
+  ],
   "links": []
 }

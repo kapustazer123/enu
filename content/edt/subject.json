@@ -98,5 +98,24 @@
   "flashcards": "flashcards.json",
   "questions": "questions.json",
   "weeks": "weeks.json",
+  "midterms": [
+    {
+      "name": "Рубежный контроль 1",
+      "week": 7,
+      "start": "2026-10-12",
+      "end": "2026-10-17",
+      "form": "Устно",
+      "source": "syllabus"
+    },
+    {
+      "name": "Рубежный контроль 2",
+      "week": 15,
+      "start": "2026-12-07",
+      "end": "2026-12-12",
+      "form": "Устно",
+      "details": "Oral midterm. The syllabus gives one common list of 75 questions for current, midterm and final control without a split. Most likely RK2 covers topics 8–15 — **an assumption, check with the teacher**. Practise with the exam questions.",
+      "source": "syllabus"
+    }
+  ],
   "links": []
 }

@@ -111,5 +111,29 @@
   "flashcards": "flashcards.json",
   "questions": "questions.json",
   "weeks": "weeks.json",
+  "midterms": [
+    {
+      "name": "Рубежный контроль 1",
+      "week": 7,
+      "start": "2026-10-12",
+      "end": "2026-10-17",
+      "form": "Письменная работа и собеседование: проект «Strategic Interpretation Plan»",
+      "details": "**Midterm Project 1: Strategic Interpretation Plan for a Local Heritage Site** — interpretation plan for a real or hypothetical heritage site in your region (historic building, monument, sacred site, ethnographic village).\n\n- Research: historical and cultural significance, visitor profile and motivations, community relationship with the site.\n- Plan: interpretive themes, target audiences, tools/methods (guided tours, signage, AR/VR, eco-museum, digital storytelling), accessibility, role and training of guides; a sketch or mock-up of signage/brochure/interactive element.\n- **Report 6–8 pages:** introduction and context (1 p.), audience analysis (1 p.), themes and methods (2–3 p.), implementation (1 p.), visuals, conclusion and reflection (1 p.); **at least 5 academic/professional sources**.\n- **Presentation:** 5–7 minutes in the Week 8 seminar. Format: DOCX/PDF + slides.",
+      "due": "2026-10-17",
+      "dueLabel": "Сдать к концу 7-й недели, защита на 8-й неделе",
+      "source": "syllabus"
+    },
+    {
+      "name": "Рубежный контроль 2",
+      "week": 15,
+      "start": "2026-12-07",
+      "end": "2026-12-12",
+      "form": "Письменная работа и собеседование: проект «Heritage Tourism Master Plan»",
+      "details": "**Midterm Project 2: Heritage Tourism Master Plan for a Cultural District or Community** — a real or imagined area (old town, regional village, trade-route corridor).\n\n- Situational analysis: key heritage assets (built, natural, intangible), SWOT, stakeholders (government, business, NGOs, communities).\n- Development plan: vision and mission; branding (slogan, logo, story); tourism products and experiences (events, tours, workshops); marketing and digital promotion; sustainability and carrying-capacity plan; legal/regulatory issues; forecast of future challenges and innovations (AI, climate, demography).\n- **Document 10–12 pages:** executive summary (1 p.), situational analysis (2 p.), strategic development plan (5 p.), branding proposal with mock-up/logo (1 p.), marketing and sustainability strategy (2 p.); **at least 8 credible sources**; maps, tables, visuals.\n- **Pitch deck 6–8 slides** for the class presentation and peer review in Week 15. Format: PDF + PowerPoint/Canva.",
+      "due": "2026-12-05",
+      "dueLabel": "Сдать к концу 14-й недели (5 декабря), защита и peer review на 15-й неделе",
+      "source": "syllabus"
+    }
+  ],
   "links": []
 }

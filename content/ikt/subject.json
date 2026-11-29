@@ -18,6 +18,12 @@
       "file": "quizzes/exam.json"
     },
     {
+      "id": "rk2",
+      "title": "Midterm 2 practice: 30 questions from lectures 8–13",
+      "description": "Random set from bank questions 151–300 · which lectures RK2 covers is an assumption",
+      "file": "quizzes/rk2.json"
+    },
+    {
       "id": "l01",
       "title": "ICT in modern society",
       "description": "Questions 1–16 · 16 questions",
@@ -110,5 +116,25 @@
   ],
   "flashcards": "flashcards.json",
   "weeks": "weeks.json",
+  "midterms": [
+    {
+      "name": "Рубежный контроль 1",
+      "week": 7,
+      "start": "2026-10-12",
+      "end": "2026-10-17",
+      "form": "Тест",
+      "source": "syllabus"
+    },
+    {
+      "name": "Рубежный контроль 2",
+      "week": 15,
+      "start": "2026-12-07",
+      "end": "2026-12-12",
+      "form": "Тест",
+      "details": "The syllabus says only \"Midterm examination 2 — Test\". Practise with the **Midterm 2 practice** quiz: 30 random questions from lectures 8–13 of the teacher's bank (which lectures are included is an assumption — check with the teacher).",
+      "source": "syllabus",
+      "quiz": "rk2"
+    }
+  ],
   "links": []
 }

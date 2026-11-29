@@ -99,6 +99,11 @@ if (portal) {
         if (!c.front || !c.back) errors.push(`${where}/${s.flashcards}: карточка ${i + 1} без front/back`);
       });
     }
+    for (const [i, m] of (s.midterms || []).entries()) {
+      for (const k of ['start', 'end', 'due']) if (m[k] && isNaN(new Date(m[k]))) errors.push(`${where}: рубежка ${i + 1} — неверная дата ${k} «${m[k]}»`);
+      if (!m.name || !m.start) errors.push(`${where}: рубежка ${i + 1} — нужны name и start`);
+      if (m.quiz && !(s.quizzes || []).some((q) => q.id === m.quiz)) errors.push(`${where}: рубежка ${i + 1} ссылается на несуществующий квиз «${m.quiz}»`);
+    }
     if (s.weeks) {
       const plan = readJSON(join(dir, s.weeks));
       const list = plan?.weeks;

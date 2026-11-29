@@ -1,5 +1,6 @@
 import { getSubject, getWeeks, getTimetable } from '../content.js';
 import { weekHTML, bindTaskChecks } from './weeks.js';
+import { subjectMidtermsHTML } from './midterms.js';
 import { currentWeekNumber } from '../timetable.js';
 import { subjectStats } from '../progress.js';
 import { store } from '../store.js';
@@ -47,6 +48,8 @@ export async function renderSubject(app, id) {
       ${weekHTML(s, thisWeek, { tt, current: curWeek, compact: true })}
       ${nextWeek ? weekHTML(s, nextWeek, { tt, current: curWeek, compact: true }) : ''}
     </section>` : ''}
+
+    ${subjectMidtermsHTML(s)}
 
     <section class="section">
       <div class="section-head"><h2>Материалы</h2><span class="aside mono">${st.topics.done} из ${st.topics.total} изучено</span></div>

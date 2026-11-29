@@ -2,6 +2,7 @@ import { getAllSubjects, getTimetable } from '../content.js';
 import { subjectStats } from '../progress.js';
 import { esc, formatDate, daysUntil, daysShort, progressBar, plural } from '../utils.js';
 import { inSemester, lessonsOn, lessonState, lessonTitle, weekInfo, placeLabel } from '../timetable.js';
+import { upcomingMidtermsHTML } from './midterms.js';
 
 function todayCell(tt, subjects) {
   if (!tt) return '';
@@ -64,6 +65,8 @@ export async function renderHome(app) {
         <div class="small muted">в среднем по ${subjects.length} ${plural(subjects.length, 'предмету', 'предметам', 'предметам')}</div>
       </div>
     </div>
+
+    ${upcomingMidtermsHTML(subjects)}
 
     ${errors.length ? `<div class="error-box" style="margin-top:var(--s5)"><strong>Ошибки в контенте</strong><ul>${errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
 

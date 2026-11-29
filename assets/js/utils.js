@@ -122,3 +122,21 @@ export const LETTERS = ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И'];
 export function normalizeAnswer(s) {
   return String(s ?? '').trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').replace(/,/g, '.');
 }
+
+// Диапазоны дат: «7–12 декабря», «28 декабря – 16 января 2027» и статус «идёт сейчас / через N дней / прошло»
+const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+export function formatRange(start, end) {
+  const a = parseDate(start), b = parseDate(end || start);
+  if (!a) return '—';
+  if (!b || +a === +b) return `${a.getDate()} ${MONTHS_GEN[a.getMonth()]}`;
+  if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) return `${a.getDate()}–${b.getDate()} ${MONTHS_GEN[b.getMonth()]}`;
+  return `${a.getDate()} ${MONTHS_GEN[a.getMonth()]} – ${b.getDate()} ${MONTHS_GEN[b.getMonth()]}${a.getFullYear() !== b.getFullYear() ? ` ${b.getFullYear()}` : ''}`;
+}
+
+export function rangeStatus(start, end) {
+  const s = daysUntil(start), e = daysUntil(end || start);
+  if (e != null && e < 0) return 'прошло';
+  if (s != null && s <= 0) return '<span class="hl">идёт сейчас</span>';
+  return daysShort(s);
+}
