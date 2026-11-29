@@ -1,4 +1,6 @@
-import { getSubject } from '../content.js';
+import { getSubject, getWeeks, getTimetable } from '../content.js';
+import { weekHTML, bindTaskChecks } from './weeks.js';
+import { currentWeekNumber } from '../timetable.js';
 import { subjectStats } from '../progress.js';
 import { store } from '../store.js';
 import { esc, md, formatDate, daysUntil, daysBadge, progressBar, pct } from '../utils.js';
@@ -8,7 +10,9 @@ import { dayIndex } from '../timetable.js';
 
 export async function renderSubject(app, id) {
   const s = await getSubject(id);
-  const [st, linkData] = await Promise.all([subjectStats(s), getLessonLinks()]);
+  const [st, linkData, plan, tt] = await Promise.all([subjectStats(s), getLessonLinks(), getWeeks(s).catch(() => null), getTimetable().catch(() => null)]);
+  const curWeek = currentWeekNumber(tt);
+  const thisWeek = plan && curWeek ? plan.weeks.find((w) => w.week === curWeek) : null;
   const myLinks = linkData.links.filter((l) => l.subject === s.id).sort((a, b) => dayIndex(a.day) - dayIndex(b.day) || a.start.localeCompare(b.start));
   const days = daysUntil(s.exam?.date);
   const weakCount = Object.values(store.allAnswerStats(s.id)).filter(isWeak).length;
@@ -35,6 +39,11 @@ export async function renderSubject(app, id) {
         <span class="grow"><span class="row-title">${esc(l.type || 'Занятие')}</span><div class="row-sub mono">${esc(l.start)}${l.end ? `–${esc(l.end)}` : ''}${l.platform ? ` · ${esc(l.platform)}` : ''}</div></span>
         <span class="row-end"><strong style="color:var(--primary)">подключиться ↗</strong></span>
       </a></li>`).join('')}</ul>
+    </section>` : ''}
+
+    ${thisWeek ? `<section class="section this-week">
+      <div class="section-head" style="border-bottom:0"><h2>На этой неделе</h2><span class="aside"><a href="#/s/${esc(s.id)}/weeks">весь план по неделям</a></span></div>
+      ${weekHTML(s, thisWeek, { tt, current: curWeek, compact: true })}
     </section>` : ''}
 
     <section class="section">
@@ -67,6 +76,12 @@ export async function renderSubject(app, id) {
     </section>
 
     <div class="sheet-grid">
+      ${plan ? `<a class="sheet" href="#/s/${esc(s.id)}/weeks">
+        <span class="label">Силлабус</span>
+        <h3>План по неделям</h3>
+        <p class="small muted">Лекции, практика и СРО на каждую неделю${plan.weeks.some((w) => w.siw) ? ', отметки «сдано»' : ''}.</p>
+        <span class="small mono muted">${plan.weeks.length} недель${curWeek ? ` · сейчас ${curWeek}-я` : ''}</span>
+      </a>` : ''}
       <a class="sheet" href="#/s/${esc(s.id)}/questions">
         <span class="label">Билеты</span>
         <h3>Вопросы к экзамену</h3>
@@ -93,6 +108,7 @@ export async function renderSubject(app, id) {
     </div>
   `;
 
+  bindTaskChecks(app, s);
   app.querySelector('#reset').addEventListener('click', () => {
     if (confirm(`Сбросить весь прогресс по предмету «${s.title}»?`)) {
       store.resetSubject(s.id);

@@ -39,6 +39,7 @@ function apply(op) {
       break;
     }
     case 'card': { const b = bucket('cards', s); if (v) b[id] = v; else delete b[id]; break; }
+    case 'task': { const b = bucket('tasks', s); if (v) b[id] = true; else delete b[id]; break; }
     case 'question': { const b = bucket('questions', s); if (v) b[id] = v; else delete b[id]; break; }
     case 'note': { const b = bucket('notes', s); if (String(v ?? '').trim()) b[id] = v; else delete b[id]; break; }
     case 'answer': {
@@ -47,7 +48,7 @@ function apply(op) {
       break;
     }
     case 'reset':
-      for (const kind of ['topics', 'quizzes', 'cards', 'questions', 'mistakes']) if (state[kind]) delete state[kind][s];
+      for (const kind of ['topics', 'quizzes', 'cards', 'questions', 'mistakes', 'tasks']) if (state[kind]) delete state[kind][s];
       break;
   }
 }
@@ -143,6 +144,10 @@ export const store = {
 
   questionStatus: (s, id) => bucket('questions', s)[id] || null,
   setQuestionStatus: (s, id, status) => commit({ k: 'question', s, id, v: status || null }),
+
+  /** Задание плана по неделям (например, СРО недели 5) отмечено как сданное */
+  isTaskDone: (s, id) => !!bucket('tasks', s)[id],
+  setTaskDone: (s, id, done) => commit({ k: 'task', s, id, v: !!done }),
 
   note: (s, id) => bucket('notes', s)[id] || '',
   setNote: (s, id, text) => commit({ k: 'note', s, id, v: text }, { coalesce: true }),

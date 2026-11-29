@@ -79,3 +79,9 @@ export async function getQuestions(subject) {
   const data = await fetchJSON(subject.base + subject.questions);
   return (Array.isArray(data) ? data : data.questions || []).map((q, i) => ({ id: String(q.id ?? i + 1), ...q }));
 }
+
+/** План по неделям из силлабуса (content/<id>/weeks.json). Если файла нет — null. */
+export async function getWeeks(subject) {
+  if (!subject.weeks) return null;
+  return fetchJSON(subject.base + subject.weeks);
+}

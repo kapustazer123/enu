@@ -253,6 +253,7 @@ export function applyOp(data, op) {
       break;
     }
     case 'card': { const b = bucket(data, 'cards', s); if (v === 'known' || v === 'again') b[id] = v; else delete b[id]; break; }
+    case 'task': { const b = bucket(data, 'tasks', s); if (v) b[id] = true; else delete b[id]; break; }
     case 'question': { const b = bucket(data, 'questions', s); if (['known', 'review', 'unknown'].includes(v)) b[id] = v; else delete b[id]; break; }
     case 'note': {
       const b = bucket(data, 'notes', s); const text = String(v ?? '').slice(0, MAX_NOTE);
@@ -267,7 +268,7 @@ export function applyOp(data, op) {
     }
     case 'reset': {
       if (!KEY_RE.test(s)) throw new HttpError(400, 'Некорректный предмет');
-      for (const kind of ['topics', 'quizzes', 'cards', 'questions', 'mistakes']) if (data[kind]) delete data[kind][s];
+      for (const kind of ['topics', 'quizzes', 'cards', 'questions', 'mistakes', 'tasks']) if (data[kind]) delete data[kind][s];
       break;
     }
     case 'import': mergeState(data, v || {}); break;
@@ -278,6 +279,7 @@ export function applyOp(data, op) {
 /** Слияние локального прогресса с серверным при первом входе: ничего не теряем. */
 function mergeState(data, local) {
   for (const [s, b] of Object.entries(local.topics || {})) for (const id of Object.keys(b || {})) applyOp(data, { k: 'topic', s, id, v: true });
+  for (const [s, b] of Object.entries(local.tasks || {})) for (const id of Object.keys(b || {})) applyOp(data, { k: 'task', s, id, v: true });
   for (const [s, b] of Object.entries(local.quizzes || {})) {
     for (const [id, r] of Object.entries(b || {})) {
       const t = bucket(data, 'quizzes', s); const prev = t[id] || { best: 0, attempts: 0, last: 0 };

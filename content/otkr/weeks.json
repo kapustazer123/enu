@@ -1,0 +1,264 @@
+{
+  "source": "Syllabus FTLHW 2207 2026, sections used: lecture plan, practical classes, independent work",
+  "weeks": [
+    {
+      "week": 1,
+      "lecture": {
+        "title": "Introduction to Fundamentals of Tourist and Local History Work",
+        "details": "Defines the key concepts of local history and tourism; explores the role of historical identity, collective memory and cultural resources in shaping tourism practices. Foundational terminology and the interdisciplinary nature of the field."
+      },
+      "practice": {
+        "title": "Concept Map of Local History and Tourism",
+        "task": "Create a detailed concept map explaining the relationship between local history work, cultural identity, memory and tourism development, using at least 10 academic sources. Present it in class with a short oral explanation.",
+        "format": "Analysis and debriefing"
+      },
+      "siw": {
+        "title": "Explore the role of local history in regional tourism strategies",
+        "task": "Write a short paper analysing how your city or region incorporates local history into its tourism policy documents or branding. Use 2–3 sources.",
+        "deadline": "Week 1, Friday 23:00"
+      }
+    },
+    {
+      "week": 2,
+      "lecture": {
+        "title": "Understanding the Cultural Heritage Tourist",
+        "details": "Who is the heritage tourist? Examines visitor motivations, demographic patterns and psychological drivers that distinguish heritage tourists from other travellers, and how to meet their expectations."
+      },
+      "practice": {
+        "title": "Persona Design: Heritage Tourist Profile",
+        "task": "Based on data and theory, create a fictional but research-based persona of a heritage tourist: demographics, motivations, behaviours and expectations. Submit as a visual profile with text descriptions.",
+        "format": "Workshop / round table"
+      },
+      "siw": {
+        "title": "Profile different types of heritage tourists",
+        "task": "Compare two types of heritage tourists using academic literature (e.g. nostalgia seekers vs. educational tourists). Create a comparative chart with brief commentary.",
+        "deadline": "Week 2, Friday 23:00"
+      }
+    },
+    {
+      "week": 3,
+      "lecture": {
+        "title": "Inventory and Evaluation of Cultural Heritage Resources",
+        "details": "How to identify and assess heritage assets: creating inventories, mapping cultural landscapes, and evaluating the integrity, significance and authenticity of historical resources for tourism purposes."
+      },
+      "practice": {
+        "title": "Cultural Asset Audit of Your Local Area",
+        "task": "Conduct an on-site or desk-based audit of a neighbourhood, village or town. Identify and classify at least 10 cultural heritage assets using evaluation criteria (authenticity, significance, accessibility). Present in table or map format.",
+        "format": "Workshop, discussion"
+      },
+      "siw": {
+        "title": "Map and classify cultural heritage resources in your area",
+        "task": "Using a UNESCO or ICOMOS classification system, identify and categorise at least 5 local heritage resources. Present in a table with short descriptions.",
+        "deadline": "Week 3, Friday 23:00"
+      }
+    },
+    {
+      "week": 4,
+      "lecture": {
+        "title": "Funding Heritage Tourism: Strategies and Sources",
+        "details": "International and national funding opportunities for heritage tourism projects: writing effective funding proposals, working with agencies such as UNESCO or local ministries, and creating realistic budgets and financial plans."
+      },
+      "practice": {
+        "title": "Heritage Tourism Grant Proposal",
+        "task": "Draft a mini-grant proposal (3–4 pages) for a small-scale local heritage tourism project: objectives, beneficiaries, activities, budget breakdown and timeline. Use real funding programme formats if possible.",
+        "format": "Discussion workshop"
+      },
+      "siw": {
+        "title": "Current funding opportunities for heritage tourism in Kazakhstan or your region",
+        "task": "Identify at least 3 active grant or subsidy programmes. Write a short report including eligibility, funding size and application deadlines.",
+        "deadline": "Week 4, Friday 23:00"
+      }
+    },
+    {
+      "week": 5,
+      "lecture": {
+        "title": "Strategic Planning for Heritage Tourism Development",
+        "details": "What makes a compelling heritage tourism strategy: planning processes, thematic development, stakeholder coordination (hotels, museums, municipalities) and integrating tourism into regional development agendas."
+      },
+      "practice": {
+        "title": "Vision and Mission Statement Development",
+        "task": "Choose a real or imagined destination; write a vision and mission for its heritage tourism development, then outline 3 strategic goals and the stakeholders to involve. Present as a 2-page briefing document.",
+        "format": "Conference lecture"
+      },
+      "siw": {
+        "title": "Analyse a heritage tourism strategic plan from another country",
+        "task": "Choose a national, regional or city-level strategy and summarise its goals, stakeholders and success indicators. Reflect on its applicability to your region.",
+        "deadline": "Week 5, Friday 23:00"
+      }
+    },
+    {
+      "week": 6,
+      "lecture": {
+        "title": "Sustainable Site Management in Heritage Tourism",
+        "details": "Preservation meets visitation: tools for projecting visitor impact, managing carrying capacity and designing conservation-based site management plans; models for maintaining authenticity while enhancing accessibility."
+      },
+      "practice": {
+        "title": "Visitor Impact Assessment Simulation",
+        "task": "Select a heritage site and simulate a visitor impact assessment using a checklist or matrix. Identify possible threats (erosion, overcrowding, noise, etc.) and propose 3 mitigation strategies in a report.",
+        "format": "Discussion"
+      },
+      "siw": {
+        "title": "Evaluate the impact of overtourism on a historical site",
+        "task": "Choose a local or international case and describe its environmental, cultural and economic effects. Include 2–3 preservation recommendations.",
+        "deadline": "Week 6, Friday 23:00"
+      }
+    },
+    {
+      "week": 7,
+      "lecture": {
+        "title": "Interpretation and Storytelling in Heritage Tourism",
+        "details": "Bringing history to life through interpretation: effective storytelling, training guides, eco-museum models, sensory engagement and techniques for diverse audiences (children, seniors, international visitors)."
+      },
+      "practice": {
+        "title": "Design a Guided Tour Script with Sensory Elements",
+        "task": "Write a 2-page interpretive script for a tour of a heritage site with sensory and emotional storytelling. Include a short reflection on how different audiences (kids, elderly) may respond differently.",
+        "format": "Discussion"
+      },
+      "siw": {
+        "title": "Study and critique a real interpretive panel or guide material",
+        "task": "Visit a site or use photos/videos online. Assess clarity, inclusiveness and engagement; propose 2 improvements based on interpretive best practices.",
+        "deadline": "Week 7, Friday 23:00"
+      },
+      "control": "Midterm 1 (written work and interview): Midterm Project 1 \"Strategic Interpretation Plan for a Local Heritage Site\" — 6–8 page report (DOCX/PDF) + slides, submission due end of Week 7."
+    },
+    {
+      "week": 8,
+      "lecture": {
+        "title": "Designing the Heritage Tourism Product",
+        "details": "Tourism as experience: building holistic, immersive, place-based tourism products, with emphasis on emotional connection, narrative design and integrating cultural and human elements into tour packages."
+      },
+      "practice": {
+        "title": "Tourism Product Blueprint: Identity-based Experience",
+        "task": "Design a 1-day or weekend heritage tour around a unique cultural identity (e.g. a minority group, a historical period, a local hero). Include route map, content summary, pricing and a promotion idea.",
+        "format": "Discussion workshop"
+      },
+      "siw": {
+        "title": "Review international examples of heritage-based tourism experiences",
+        "task": "Research 2 successful case studies (e.g. immersive museum tours, historical reenactments). Describe what made them effective and how they could be replicated locally.",
+        "deadline": "Week 8, Friday 23:00"
+      },
+      "control": "Midterm 1: 5–7 minute in-class presentation of the Strategic Interpretation Plan in the seminar."
+    },
+    {
+      "week": 9,
+      "lecture": {
+        "title": "Marketing Strategies for Heritage Destinations",
+        "details": "Communicating the value of heritage to tourists: message crafting, branding, segmentation, digital tools, festivals as promotional tools and media partnerships for destination marketing."
+      },
+      "practice": {
+        "title": "Marketing Mix Analysis and Campaign Plan",
+        "task": "Choose a heritage destination and analyse its current marketing using the 7Ps framework, then propose an improved campaign targeting a specific segment. Submit as presentation slides or PDF.",
+        "format": "Discussion workshop"
+      },
+      "siw": {
+        "title": "Analyse branding strategies for a cultural tourism destination",
+        "task": "Choose a heritage city or district; examine its logo, tagline, visuals and website. Write a 5–7 page analysis of its message and target audience.",
+        "deadline": "Week 9, Friday 23:00"
+      }
+    },
+    {
+      "week": 10,
+      "lecture": {
+        "title": "Legal and Policy Frameworks in Heritage Tourism",
+        "details": "Legal structures protecting heritage, from local ordinances to international charters: the role of the National Register of Historic Places, preservation laws, zoning and easement tools."
+      },
+      "practice": {
+        "title": "Heritage Law Case Analysis",
+        "task": "Analyse a real or hypothetical legal case involving cultural heritage (e.g. land use dispute, demolition of a protected site). Write a 2-page case brief: the issue, legal frameworks involved and your professional opinion.",
+        "format": "Discussion workshop"
+      },
+      "siw": {
+        "title": "Research and summarise key heritage protection laws in your country",
+        "task": "Write a 5-page summary of at least 3 national or regional laws relevant to cultural preservation and explain their impact on tourism development.",
+        "deadline": "Week 10, Friday 23:00"
+      }
+    },
+    {
+      "week": 11,
+      "lecture": {
+        "title": "Economics and Sustainability of Cultural Heritage",
+        "details": "The intersection of heritage, economics and sustainability: heritage as an economic driver, job creation, the risk of over-commercialisation, and balancing tourism development with preservation."
+      },
+      "practice": {
+        "title": "Cost–Benefit Analysis of a Heritage Project",
+        "task": "Choose an existing or proposed heritage-based tourism initiative and conduct a simplified cost–benefit analysis covering economic, social and environmental dimensions. Use tables and visual summaries.",
+        "format": "Role-playing game"
+      },
+      "siw": {
+        "title": "Assess the sustainability model of a local cultural site",
+        "task": "Visit or study a local site online; analyse how it manages resources, waste and local partnerships. Propose 2 strategies for improved sustainability.",
+        "deadline": "Week 11, Friday 23:00"
+      }
+    },
+    {
+      "week": 12,
+      "lecture": {
+        "title": "Producing and Managing Heritage Tourism Events",
+        "details": "Events as tools of interpretation and engagement: how to conceptualise, organise and evaluate festivals, reenactments, exhibitions and temporary installations rooted in local history and tradition."
+      },
+      "practice": {
+        "title": "Event Plan: Heritage Festival Concept",
+        "task": "Develop a concept for a heritage-themed event or festival: goals, proposed activities, target audience, budget estimate, safety plan and tourism impact. Present as a professional planning document.",
+        "format": "Seminar conference"
+      },
+      "siw": {
+        "title": "Document logistics and budgeting elements for a small heritage event",
+        "task": "Design a budget for a weekend festival including venue costs, staff, marketing and sponsorship ideas. Submit a simple budget sheet.",
+        "deadline": "Week 12, Friday 23:00"
+      }
+    },
+    {
+      "week": 13,
+      "lecture": {
+        "title": "Emotions, Memory, and the Heritage Experience",
+        "details": "The affective dimensions of heritage tourism: how places evoke memory, nostalgia and identity, and how to design experiences that connect visitors to the past meaningfully."
+      },
+      "practice": {
+        "title": "Memory Mapping Project",
+        "task": "Interview 1–2 community members about emotional or personal memories tied to a specific local site. Create a narrative or visual \"memory map\" showing the emotional layers of the place, with analysis.",
+        "format": "Discussion"
+      },
+      "siw": {
+        "title": "Explore the emotional connection between people and places",
+        "task": "Write a short reflective piece on a personal or community story tied to a historic place. Analyse what makes the emotional attachment strong.",
+        "deadline": "Week 13, Friday 23:00"
+      }
+    },
+    {
+      "week": 14,
+      "lecture": {
+        "title": "Experiencing Heritage: Immersion, Identity, and Innovation",
+        "details": "Sensory and interactive aspects of heritage tourism: immersive storytelling, augmented reality, food heritage and participatory methods that increase tourist engagement and reinforce identity."
+      },
+      "practice": {
+        "title": "Immersive Heritage Experience Design",
+        "task": "Design a 15-minute prototype of an immersive experience (e.g. audio walk, digital exhibit, culinary demo). Submit the script/storyboard, materials list and an interface mock-up (if digital).",
+        "format": "Workshop / round table"
+      },
+      "siw": {
+        "title": "Test and evaluate a digital heritage tool",
+        "task": "Choose a mobile app, AR experience or virtual museum; use it and write a review (usability, content, audience), with screenshots if possible.",
+        "deadline": "Week 14, Friday 23:00"
+      },
+      "control": "Midterm 2 (written work and interview): Midterm Project 2 \"Heritage Tourism Master Plan for a Cultural District or Community\" — 10–12 page PDF report + 6–8 slide pitch deck, submission due end of Week 14."
+    },
+    {
+      "week": 15,
+      "lecture": {
+        "title": "The Future of Heritage Tourism",
+        "details": "Where heritage tourism is heading: trends in climate change, digitalisation, inclusivity and community empowerment; future challenges and opportunities in the global heritage tourism landscape."
+      },
+      "practice": {
+        "title": "Future Trends Scenario Planning",
+        "task": "Create a scenario plan for heritage tourism in 2035: identify 3 global trends (e.g. climate change, AI, demographic shifts) and how they might affect your destination. Present as a future news article or creative visual.",
+        "format": "Seminar conference"
+      },
+      "siw": {
+        "title": "Forecast the impact of a global trend on local heritage tourism",
+        "task": "Select a trend (e.g. AI, climate change, migration) and write a scenario predicting how it might reshape tourism in your city by 2035.",
+        "deadline": "Week 15, Friday 23:00"
+      },
+      "control": "Midterm 2: presentation of the Heritage Tourism Master Plan and peer review in class."
+    }
+  ]
+}

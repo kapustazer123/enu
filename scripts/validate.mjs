@@ -99,6 +99,16 @@ if (portal) {
         if (!c.front || !c.back) errors.push(`${where}/${s.flashcards}: карточка ${i + 1} без front/back`);
       });
     }
+    if (s.weeks) {
+      const plan = readJSON(join(dir, s.weeks));
+      const list = plan?.weeks;
+      if (plan && !Array.isArray(list)) errors.push(`${where}/${s.weeks}: нет массива weeks`);
+      (list || []).forEach((w, i) => {
+        stats.weeks = (stats.weeks || 0) + 1;
+        if (!Number.isInteger(w.week) || (i && w.week <= list[i - 1].week)) errors.push(`${where}/${s.weeks}: неделя ${i + 1} — week должен расти (1, 2, 3…)`);
+        for (const k of ['lecture', 'practice', 'siw']) if (w[k] && !w[k].title) errors.push(`${where}/${s.weeks}: неделя ${w.week}, ${k} без title`);
+      });
+    }
     if (s.questions) {
       const qs = readJSON(join(dir, s.questions));
       const list = Array.isArray(qs) ? qs : qs?.questions || [];
@@ -139,7 +149,7 @@ if (existsSync(ttPath)) {
 
 for (const w of warnings) console.log(`⚠️  ${w}`);
 for (const e of errors) console.log(`❌ ${e}`);
-console.log(`\nПредметов: ${stats.subjects}, тем: ${stats.topics}, квизов: ${stats.quizzes} (вопросов: ${stats.questions}), карточек: ${stats.cards}, экзаменационных вопросов: ${stats.examQuestions}, занятий в расписании: ${stats.lessons || 0}`);
+console.log(`\nПредметов: ${stats.subjects}, тем: ${stats.topics}, квизов: ${stats.quizzes} (вопросов: ${stats.questions}), карточек: ${stats.cards}, экзаменационных вопросов: ${stats.examQuestions}, занятий в расписании: ${stats.lessons || 0}, недель в планах: ${stats.weeks || 0}`);
 if (errors.length) {
   console.log(`\nНайдено ошибок: ${errors.length}`);
   process.exit(1);

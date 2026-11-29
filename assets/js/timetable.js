@@ -78,3 +78,17 @@ export function typeClass(type = '') {
   if (t.startsWith('прак') || t.startsWith('сем')) return 'ok';
   return '';
 }
+
+/** Понедельник n-й учебной недели. */
+export function weekMonday(tt, n) {
+  const d = mondayOf(new Date(tt.semesterStart));
+  d.setDate(d.getDate() + (n - 1) * 7);
+  return d;
+}
+
+/** Номер текущей учебной недели или null, если семестр ещё не начался / уже закончился. */
+export function currentWeekNumber(tt, date = new Date()) {
+  if (!tt?.semesterStart || !inSemester(tt, date)) return null;
+  const n = weekInfo(tt, date).number;
+  return n >= 1 && (!tt.weeks || n <= tt.weeks) ? n : null;
+}

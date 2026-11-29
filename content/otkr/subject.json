@@ -110,5 +110,6 @@
   ],
   "flashcards": "flashcards.json",
   "questions": "questions.json",
+  "weeks": "weeks.json",
   "links": []
 }

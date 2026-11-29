@@ -1,0 +1,95 @@
+{
+  "source": "Syllabus SAT 2208 2026, sections used: lecture plan, practical classes, independent work",
+  "weeks": [
+    {
+      "week": 1,
+      "lecture": { "title": "The importance of excursions for serving tourists", "details": "Introductory lecture. Excursions as a key component of the tourist experience: educational, cultural, entertainment and destination-branding functions." },
+      "practice": { "title": "The place and role of excursion companies in the tourism industry", "task": "Segment mass-market vs niche excursion companies with economic indicators; presentation (14+ slides) with classification model, business model canvas, SWOT of one company and literature citations; mind map of market actors; discussion on post-COVID digital shifts.", "format": "seminar-discussion, academic presentation, mind map" },
+      "siw": { "title": "Basic concepts of \"Excursion\" as a service and \"Excursion Studies\" as a discipline", "task": "Report: definitions from multiple sources, classification of excursions and their components, comparison with general tourist services, diagrams of excursion types; at least 3 sources.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 2,
+      "lecture": { "title": "History of the development of excursion studies", "details": "Overview lecture. Evolution of excursions and of excursion studies as an academic and professional field alongside the institutionalization of tourism." },
+      "practice": { "title": "Stages of the origin and development of tourism in Kazakhstan", "task": "Historical analysis by periods (Pre-Soviet, Soviet, Independence, Digital Era) using official policy documents; presentation (14+ slides) comparing urban vs rural development with timelines, graphs, cartograms and global trends; chrono-thematic mind map.", "format": "seminar-discussion, historical analysis presentation, mind map" },
+      "siw": { "title": "My future profession is tour guide", "task": "Presentation (14+ slides): profession and responsibilities, skills and competencies, ethical challenges, career development plan, summary and references; mind map \"Tour Guide\" (functions, skills, values, challenges, career path).", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 3,
+      "lecture": { "title": "Peculiarities of excursion service", "details": "Visualization lecture. Excursion service as a specialized tourism segment focused on interpretation, education and experiential interaction; its objectives, structure, actors and methods." },
+      "practice": { "title": "Progressive and innovative forms of servicing excursionists", "task": "Design an innovative tech-based excursion format (e.g. AI guide, AR storytelling) with market analysis, target persona and prototype UX flowchart; presentation (14+ slides) as a product pitch; mind map of the evolution of excursion formats and future trends.", "format": "creative work: project-based presentation, creative mind map" },
+      "siw": { "title": "Market of excursion services in the Republic of Kazakhstan (cities)", "task": "Presentation (14+ slides) on at least 2 cities (e.g. Astana, Almaty) with SWOT or comparative tables, trends, pricing and demand; mind map \"Kazakhstan Excursion Market\".", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 4,
+      "lecture": { "title": "Structure and classification of excursions", "details": "Informational lecture. The internal components and phases of an excursion and types of excursions by purpose, duration, audience, content and other criteria." },
+      "practice": { "title": "Classification of excursion routes (on the example of native land)", "task": "Build a classification matrix (theme × method × duration × audience) using at least 3 regional routes with maps; justify choices; presentation (14+ slides) with route mapping, demand rationale and service profiles; classification-tree mind map.", "format": "seminar-discussion, typology presentation, mind map" },
+      "siw": { "title": "Virtual excursions created in museums and tourist sites of the Republic of Kazakhstan", "task": "Presentation (14+ slides) comparing at least 2 virtual projects (with screenshots), evaluating educational value, interactivity and accessibility, with an improvement proposal; mind map \"Virtual Excursions\".", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 5,
+      "lecture": { "title": "Excursion objects and their types", "details": "Visualization lecture. Material and immaterial excursion objects, their classification, selection criteria and role in the tourist experience." },
+      "practice": { "title": "Excursion site card", "task": "For a real site, develop a description (location, infrastructure, carrying capacity), interpretation strategy and visitor flow plan; presentation (14+ slides) as a technical dossier; 3-minute guide fragment; mind map of site zones and security checkpoints.", "format": "role-play, technical presentation, object-based mind map" },
+      "siw": { "title": "Excursion objects of the native land", "task": "Report on 3–5 objects (name, location, historical significance, excursion potential, photos or drawings); structure: descriptions, significance, suitability for thematic tours, conclusion.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 6,
+      "lecture": { "title": "Methodology of excursion preparation", "details": "Informational lecture. Excursion preparation as a systematic process from conceptual planning to execution, based on pedagogical design, interpretation, logistics and audience engagement." },
+      "practice": { "title": "Features of show and tell on excursions", "task": "Study tourist perception; compare rational vs narrative strategies (metaphor, contrast, immersion); record and analyse your own 2-minute \"show\"; presentation (14+ slides) on 5+ methods with examples; mind map of techniques by purpose.", "format": "methodology-focused discussion, demo presentation, cognitive mapping" },
+      "siw": { "title": "Sequence of actions of the guide when showing the object", "task": "Report (8 pages): pre-show, show-and-tell and post-show steps, communication psychology principles, a script sample and flowcharts of the process.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 7,
+      "lecture": { "title": "Quality of excursion service", "details": "Lecture-discussion. Quality of planning, content, execution and customer engagement as a determinant of tourist satisfaction and destination reputation; its dimensions and assessment." },
+      "practice": { "title": "Ensuring safety during excursions (compliance with GOSTs and standards)", "task": "Analyse GOST 28681.1-95, safety briefing protocols and tourism laws; develop an Excursion Safety Passport template; presentation (14+ slides) with risk matrix, insurance comparison, legal responsibilities; mind map of safety domains and responses.", "format": "regulatory presentation, checklist design, mind map" },
+      "siw": { "title": "Differentiation of excursion services", "task": "Case study (8 pages) comparing at least two excursion services (e.g. eco-tour vs educational tour): customer profile, structure, pricing, delivery, effectiveness analysis, recommendations, comparative tables and market positioning.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 8,
+      "lecture": { "title": "Technology for preparing methodological developments in excursion business", "details": "Lecture with planned errors. Systematic use of pedagogical, interpretative, organizational and technological tools to prepare research-based methodological developments for excursions." },
+      "practice": { "title": "Stages of excursion design", "task": "Reconstruct the full design cycle (research, content curation, route planning, draft commentary, trial excursion, feedback); presentation (14+ slides) with flowcharts and tools (e.g. Google My Maps, Trello); role-play a planning board meeting; workflow mind map.", "format": "role-play simulation, workflow presentation, mind map" },
+      "siw": { "title": "Technological documentation for the excursion", "task": "Presentation (14+ slides) with a complete set of documentation: title, route map, object list, script summary, timing and safety notes, using visual aids and structured layouts.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 9,
+      "lecture": { "title": "Using knowledge from various disciplines in preparing and conducting excursions", "details": "Informational lecture. The interdisciplinary approach to excursions, drawing on history, geography, architecture, art, psychology, pedagogy, ecology, sociology and other fields." },
+      "practice": { "title": "The role of socio-economic disciplines in the process of creating excursions", "task": "Select 3 disciplines and show how they shape excursion content, tone and positioning, with mini-research on local data; presentation (14+ slides) demonstrating interdisciplinary depth; mind map: disciplines → contribution → application in routes.", "format": "interdisciplinary discussion, analytical presentation, integrative mind map" },
+      "siw": { "title": "Applying history, geography, local history and literature in excursion activities", "task": "Essay (2 pages): choose a specific tour (e.g. literary Almaty) and show how knowledge from at least 2 disciplines deepens its meaning.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 10,
+      "lecture": { "title": "Techniques and methods of conducting excursions", "details": "Lecture-discussion. Verbal, non-verbal, interactive and organizational techniques and methods a guide uses to deliver information, hold attention and engage tourists." },
+      "practice": { "title": "Classification of methodological techniques of showing and telling", "task": "Build a taxonomy of methods using Lyuterovich and Nikolyuk; demonstrate 3 techniques live with visuals; cover psychological effectiveness and guide training; presentation (14+ slides) with classification table; mind map by sense engagement.", "format": "method classification, role demonstration, mind map" },
+      "siw": { "title": "Sightseeings in Astana", "task": "5-minute video presenting sightseeings in Astana, with clear speech and good visual appearance.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 11,
+      "lecture": { "title": "Peculiarities of conducting excursions on various topics", "details": "Lecture-discussion. Specific requirements, ethics, narrative structures and audience expectations of excursions on different themes (historical and others)." },
+      "practice": { "title": "Specific features of literary, historical, architectural, natural history excursions", "task": "Design a route for one thematic type considering audience and content density; compare two thematic excursions (e.g. architecture of Astana vs Charyn Canyon); presentation (14+ slides) with route stops, narration methods and constraints; peer critique.", "format": "seminar-discussion, presentation" },
+      "siw": { "title": "Rules, techniques and methods of conducting thematic excursions", "task": "Report: theoretical background of thematic excursions, at least 3 methods (contrast, storytelling, emotional immersion) with commentary examples.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 12,
+      "lecture": { "title": "Professional skills of tour guides / Methodological work of an excursion institution", "details": "Lecture-dialogue / informational lecture. Knowledge, communication, psychological, pedagogical, organizational and ethical competencies of guides, and the organization of methodological work in excursion institutions." },
+      "practice": { "title": "Speech culture of a tour guide", "task": "Analyse speech standards (diction, tempo, structure, tone); record and evaluate a 2-minute guide monologue; presentation (14+ slides) on effective speech, common errors, terminology, real guide examples; mind map of verbal/paraverbal/non-verbal components by group type.", "format": "seminar-discussion, presentation, mind map" },
+      "siw": { "title": "Excursion mastery and ways to improve it", "task": "Presentation (14+ slides) + mind map: required skills (voice, posture, logic, improvisation), map skills → gaps → training methods → resources, and a personal development trajectory.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 13,
+      "lecture": { "title": "Development of excursion tourism in the world and CIS countries", "details": "Informational lecture. Evolution of excursion tourism from educational journeys and pilgrimages into a professionalized sector, shaped by socio-political, economic and technological change." },
+      "practice": { "title": "Excursion departments in tourist enterprises and optimisation of excursion product sales", "task": "Study excursion departments in travel companies; design a flowchart from product creation to sales to feedback; presentation (14+ slides) with a Kazakhstani tour operator case, department structure, sales tools (CRM, dynamic pricing), booking flow; mind map.", "format": "seminar-discussion, presentation, mind map" },
+      "siw": { "title": "Methodological work of excursion bureaus and development of competitive excursions", "task": "Presentation (14+ slides) + mind map: structure of an excursion bureau, stages of route design and testing, competitive analysis matrix; mind map \"Excursion Bureau\".", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 14,
+      "lecture": { "title": "Development of excursion activities in Kazakhstan", "details": "Lecture-dialogue. Growth of excursion activity in Kazakhstan as a strategic tourism segment: urban, natural, historical, religious, ethnographic and industrial excursions and the factors shaping them." },
+      "practice": { "title": "Best excursion routes of CIS countries and excursion potential of modern cities", "task": "Analyse excursion portfolios of 2–3 CIS cities (e.g. Tashkent, Minsk, Almaty) by accessibility, uniqueness, variety, infrastructure; multicriteria scoring; presentation (14+ slides) with city profiles and maps; discussion on the most sustainable city.", "format": "seminar-discussion, presentation" },
+      "siw": { "title": "Global cities as centres of excursion tourism", "task": "Mind map comparing 3 cities (e.g. Istanbul, Rome, Paris): city → tour types → landmarks → infrastructure → innovations.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    },
+    {
+      "week": 15,
+      "lecture": { "title": "The importance of excursions for serving tourists", "details": "Introductory lecture (same title as week 1). Excursions as essential to service quality: educational enrichment, emotional engagement, socio-cultural interaction, economic stimulation and destination competitiveness." },
+      "practice": { "title": "State regulation of excursion activity in Kazakhstan and its main problems", "task": "Examine the Law on Tourist Activities, licensing, safety and quality rules; analyse regulatory problems; presentation (14+ slides) with legal framework, problem mapping, brief international comparison and reform proposals; group discussion.", "format": "problem seminar, presentation" },
+      "siw": { "title": "Excursion activities in Kazakhstan", "task": "5-minute video on excursion activities in Kazakhstan, with clear speech and good visual appearance.", "deadline": "Friday 23:00, by e-mail (WhatsApp not accepted)" }
+    }
+  ]
+}

@@ -109,5 +109,6 @@
     }
   ],
   "flashcards": "flashcards.json",
+  "weeks": "weeks.json",
   "links": []
 }

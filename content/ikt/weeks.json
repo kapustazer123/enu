@@ -1,0 +1,260 @@
+{
+  "source": "Syllabus IKT 1105 2026, sections used: lecture plan, practical classes, independent work (IWS plan + IWS tasks table); practical works №1–15 from the course materials",
+  "weeks": [
+    {
+      "week": 1,
+      "lecture": {
+        "title": "ICT and digital transformation of society",
+        "details": "ICT and digital transformation of society. ICT tools and applications in economics. Fundamentals of information technology."
+      },
+      "practice": {
+        "title": "Working with economic information and digital resources",
+        "task": "Practical work №1: Number systems — converting numbers between number systems; arithmetic in number systems",
+        "format": "practice, instructional-practical method"
+      },
+      "siw": {
+        "title": "Introduction to information technology: your digital world",
+        "task": "Do all tasks from Ch 1.1–1.3 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, partial search method)",
+        "deadline": "Sep 25"
+      }
+    },
+    {
+      "week": 2,
+      "lecture": {
+        "title": "Computer systems: evolution, architecture, data representation",
+        "details": "Review and evolution of computer systems. Architecture and components of computer systems. Data representation."
+      },
+      "practice": {
+        "title": "Economic calculations and data analysis in spreadsheets",
+        "task": "Practical work №2: Google Drive cloud services and data backup; Microsoft Word / Google Docs — report formatting, formulas, tables, automatic table of contents",
+        "format": "practice, instructional-practical method"
+      },
+      "siw": {
+        "title": "Introduction to computer systems. Architecture of computer systems",
+        "task": "Do all tasks from Ch 1.4–1.6 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, partial search method)",
+        "deadline": "Oct 2"
+      }
+    },
+    {
+      "week": 3,
+      "lecture": {
+        "title": "Software and operating systems",
+        "details": "Software: types, purpose and characteristics. Basic concepts of OS. Evolution of operating systems. Classification of operating systems, including for mobile devices. Classification of desktop applications."
+      },
+      "practice": {
+        "title": "Statistical data analysis and forecasting",
+        "task": "Practical work №3: Databases — designing the database structure, creating tables and writing queries",
+        "format": "practice, instructional-practical method"
+      },
+      "siw": {
+        "title": "Software. Operating systems (OS)",
+        "task": "Chapter 1 review of Williams & Sawyer, Using Information Technology [WS]: self-test, multiple-choice, true/false and short-answer questions; Knowledge in Action; Web Exercises (information search, test)",
+        "deadline": "Oct 9"
+      }
+    },
+    {
+      "week": 4,
+      "lecture": {
+        "title": "User interface and human-computer interaction",
+        "details": "User interface as a means of human-computer interaction. Usability of interfaces. Types of interfaces. Perspectives of development of interfaces."
+      },
+      "practice": {
+        "title": "Creating business reports and dashboards",
+        "task": "Practical work №4: Designing a database in MySQL — creating queries and forms for storing information",
+        "format": "practice, instructional-practical method"
+      },
+      "siw": {
+        "title": "Human-computer interaction",
+        "task": "Do all tasks from Ch 2.1–2.3 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, test)",
+        "deadline": "Oct 16"
+      }
+    },
+    {
+      "week": 5,
+      "lecture": {
+        "title": "Database systems and SQL fundamentals",
+        "details": "Bases of database systems. Normalization. Query tuning and processing. Fundamentals of SQL."
+      },
+      "practice": {
+        "title": "Database design for economic information systems",
+        "task": "Practical work №5: Processing and analysis of scientific data — collecting, storing and visualizing experimental data; Google Colab, Excel, Google Sheets for statistics; Power BI analysis",
+        "format": "experience, partial search method"
+      },
+      "siw": {
+        "title": "Database systems",
+        "task": "Do all tasks from Ch 2.4–2.6 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, test)",
+        "deadline": "Oct 23"
+      }
+    },
+    {
+      "week": 6,
+      "lecture": {
+        "title": "Data analysis and data mining",
+        "details": "Data analysis bases. Methods of collection, classification and prediction. Decision trees. Data mining. Visualization of data."
+      },
+      "practice": {
+        "title": "SQL queries for business and financial data analysis",
+        "task": "Practical work №6: Plotting graphs, trends, correlations and models; mathematical data analysis in Excel; formulas and functions",
+        "format": "experience, partial search method"
+      },
+      "siw": {
+        "title": "Data analysis. Data management",
+        "task": "Chapter 2 review of Williams & Sawyer, Using Information Technology [WS]: self-test, multiple-choice, true/false and short-answer questions; Knowledge in Action; Web Exercises (information search, partial search method)",
+        "deadline": "Oct 30"
+      }
+    },
+    {
+      "week": 7,
+      "lecture": {
+        "title": "Networks and telecommunications",
+        "details": "End devices, data transfer devices, transmission media. Types of networks. TCP/IP and OSI stacks. IP addressing. LAN/WAN. Wired and wireless technologies. DHCP. Internet connection and telecommunication technologies."
+      },
+      "practice": {
+        "title": "Enterprise Resource Planning (ERP) systems",
+        "task": "Practical work №7–8: Introduction to algorithmic thinking and data processing in Python — linear, branching and looping algorithms",
+        "format": "experience, partial search method"
+      },
+      "siw": {
+        "title": "Networks and telecommunications",
+        "task": "Do all tasks from Ch 6.1–6.3 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, partial search method)",
+        "deadline": "Oct 31"
+      }
+    },
+    {
+      "week": 8,
+      "lecture": {
+        "title": "Information security and cybersecurity",
+        "details": "Security risks of information and their classification. Cybersecurity industry; cybersecurity and control of the Internet. Malicious applications. Measures and means of protection. Security standards. Digital signature. Encoding."
+      },
+      "practice": {
+        "title": "Customer Relationship Management (CRM) systems",
+        "task": "Practical work №7–8: Introduction to algorithmic thinking and data processing in Python — linear, branching and looping algorithms",
+        "format": "interpretive, explanatory-illustrative method"
+      },
+      "siw": {
+        "title": "Cybersecurity",
+        "task": "Do all tasks from Ch 6.4–6.5 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, partial search method)",
+        "deadline": "Nov 6"
+      }
+    },
+    {
+      "week": 9,
+      "lecture": {
+        "title": "Internet and web technologies",
+        "details": "Basic concepts of the Internet. URI: assignment and components. DNS. Web technologies: HTTP, DHTML, CSS, JavaScript. E-mail: message format; SMTP, POP3, IMAP protocols."
+      },
+      "practice": {
+        "title": "Business process modeling and visualization",
+        "task": "Practical work №9: Decision-making logic; Python lists, numbers, functions and loops; modeling with SimPy and PyDSTool; statistical modeling with StatsModels, scikit-learn, PyMC3",
+        "format": "experience, partial search method"
+      },
+      "siw": {
+        "title": "Internet technologies",
+        "task": "Chapter 6 review of Williams & Sawyer, Using Information Technology [WS]: self-test, multiple-choice, true/false and short-answer questions; Knowledge in Action; Web Exercises (information search, partial search method)",
+        "deadline": "Nov 13"
+      }
+    },
+    {
+      "week": 10,
+      "lecture": {
+        "title": "Data centers, cloud and mobile technologies",
+        "details": "Data centers and trends in modern infrastructure solutions. Principles of cloud computing. Virtualization. Web services in the cloud. Main terms and concepts of mobile technologies; mobile services and standards."
+      },
+      "practice": {
+        "title": "Digital marketing analytics and web traffic analysis",
+        "task": "Practical work №10: Fundamentals of artificial intelligence (AI); basic AI algorithms for professional tasks; text data analysis using AI",
+        "format": "research method, classroom, explanatory method"
+      },
+      "siw": {
+        "title": "Cloud and mobile technologies",
+        "task": "Do all tasks from Ch 3.1–3.3 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, test)",
+        "deadline": "Nov 20"
+      }
+    },
+    {
+      "week": 11,
+      "lecture": {
+        "title": "Multimedia technologies",
+        "details": "Basic technologies for information compression. 3-D representations of the virtual world and animation. Tools for developing multimedia applications. Multimedia for planning, describing and visualizing business processes."
+      },
+      "practice": {
+        "title": "Financial data visualization and business intelligence",
+        "task": "Practical work №11: Creating charts and graphs using AI; time series forecasting using AI",
+        "format": "research method, classroom, explanatory method"
+      },
+      "siw": {
+        "title": "Multimedia technologies",
+        "task": "Do all tasks from Ch 3.4–3.6 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, partial search method)",
+        "deadline": "Nov 27"
+      }
+    },
+    {
+      "week": 12,
+      "lecture": {
+        "title": "Smart technologies: IoT, big data, blockchain, AI",
+        "details": "Internet of things. Big data. Blockchain technology. Artificial intelligence. Use of smart services. Green technologies in ICT. Teleconferences. Telemedicine."
+      },
+      "practice": {
+        "title": "Cloud technologies for business and economics",
+        "task": "Practical work №12: Developing voice and chatbots for advisory and educational systems using the OpenAI GPT API (Telegram bot in Python)",
+        "format": "organizing educational and cognitive activity"
+      },
+      "siw": {
+        "title": "Smart technology",
+        "task": "Do all tasks from Ch 3.7–3.10 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, test)",
+        "deadline": "Dec 4"
+      }
+    },
+    {
+      "week": 13,
+      "lecture": {
+        "title": "Electronic business and e-learning",
+        "details": "Electronic business: main models, information infrastructure, legal regulation. Electronic learning: architecture, structure and platforms."
+      },
+      "practice": {
+        "title": "Cybersecurity and information protection in economic systems",
+        "task": "Practical work №13: Working with website CMS WordPress and Joomla; adding and configuring plugins",
+        "format": "project, presentation"
+      },
+      "siw": {
+        "title": "E-technology. Electronic business. E-learning. E-government",
+        "task": "Chapter 3 review of Williams & Sawyer, Using Information Technology [WS]: self-test, multiple-choice, true/false and short-answer questions; Knowledge in Action; Web Exercises (information search, partial search method)",
+        "deadline": "Dec 11"
+      }
+    },
+    {
+      "week": 14,
+      "lecture": {
+        "title": "ICT in the professional sphere",
+        "details": "Software for tasks of the specialized professional sphere. Modern IT trends (medicine, power, etc.). Search engines and e-resources for professional purposes. Safety issues in industrial ICT."
+      },
+      "practice": {
+        "title": "Big data and artificial intelligence in economics",
+        "task": "Practical work №14: Publishing and editing content — creating a multi-page website in the Tilda online editor",
+        "format": "organizing educational and cognitive activity"
+      },
+      "siw": {
+        "title": "Information technologies in the professional sphere. Industrial ICT",
+        "task": "Do all tasks from Ch 4.1–4.5 of Williams & Sawyer, Using Information Technology [WS]; reading and note taking (information search, partial search method)",
+        "deadline": "Dec 18"
+      }
+    },
+    {
+      "week": 15,
+      "lecture": {
+        "title": "Prospects of the IT market and E-technologies",
+        "details": "Free software development. Forming an IT entrepreneurship ecosystem and supporting small startups. Acceleration and incubation programs. E-payment and logistics infrastructure. Prospects of E-technologies."
+      },
+      "practice": {
+        "title": "Project management and resource planning",
+        "task": "Practical work №15: Configuring the firewall to control and filter network traffic; comprehensive online security — data protection and monitoring of harmful content (KeePass, Elasticsearch)",
+        "format": "project, presentation"
+      },
+      "siw": {
+        "title": "ICT development prospects",
+        "task": "Chapter 4 review of Williams & Sawyer, Using Information Technology [WS]: self-test, multiple-choice, true/false and short-answer questions; Knowledge in Action; Web Exercises (information search, partial search method)",
+        "deadline": "Dec 19"
+      }
+    }
+  ]
+}

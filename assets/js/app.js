@@ -14,6 +14,7 @@ import { renderTimetable } from './views/timetable.js';
 import { renderAccount } from './views/account.js';
 import { renderRating } from './views/rating.js';
 import { renderAdmin } from './views/admin.js';
+import { renderWeeks } from './views/weeks.js';
 import { auth } from './auth.js';
 import { setSummaryProvider } from './store.js';
 import { summaryForRating } from './progress.js';
@@ -31,6 +32,7 @@ const routes = [
   [/^\/s\/([\w-]+)\/quiz\/([\w-]+)$/, renderQuiz],
   [/^\/s\/([\w-]+)\/cards$/, renderCards],
   [/^\/s\/([\w-]+)\/questions$/, renderQuestions],
+  [/^\/s\/([\w-]+)\/weeks$/, renderWeeks],
 ];
 
 const app = document.getElementById('app');

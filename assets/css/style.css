@@ -479,3 +479,22 @@ h1, h2, .big, .row > .grow, details.qa summary .grow, .summary > *, .section-hea
 .tab-link { display: inline-flex; align-items: center; min-height: 44px; padding: var(--s2) 0; color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent; font-weight: 500; font-size: .9375rem; white-space: nowrap; }
 .tab-link:hover { color: var(--ink); text-decoration: none; }
 .tab-link.active { color: var(--ink); border-bottom-color: var(--primary); }
+
+/* ---------- План по неделям ---------- */
+.wk-list { border-top: 1px solid var(--ink); }
+.wk { padding: var(--s5) 0; border-bottom: 1px solid var(--rule); scroll-margin-top: var(--s5); }
+.wk.past { opacity: .6; }
+.wk.now { background: var(--sheet); box-shadow: -16px 0 0 var(--sheet), 16px 0 0 var(--sheet); }
+.wk-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); margin-bottom: var(--s3); }
+.wk-num { font: 600 1.5rem/1 var(--font-serif); color: var(--ink); }
+.wk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); }
+.wk-cell { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.wk-cell .label { margin-bottom: var(--s1); }
+.wk-title { font-weight: 600; line-height: 1.4; }
+.wk-cell .check-field { min-height: 32px; margin-top: var(--s1); }
+.this-week { margin-top: var(--s7); }
+.this-week .wk { border-top: 1px solid var(--ink); }
+@media (max-width: 720px) {
+  .wk-grid { grid-template-columns: 1fr; gap: var(--s4); }
+  .wk-cell .check-field { min-height: 44px; }
+}
