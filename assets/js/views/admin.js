@@ -9,9 +9,9 @@ async function fileList() {
   const { subjects } = await getAllSubjects();
   const groups = [{ title: 'Общее', files: [['content/subjects.json', 'Список предметов и календарь'], ['content/timetable.json', 'Расписание занятий']] }];
   for (const s of subjects) {
-    const files = [[`${s.base}subject.json`, 'Настройки предмета (темы, квизы, экзамен)']];
+    const files = [[`${s.base}subject.json`, 'Настройки предмета (темы, тесты, экзамен)']];
     for (const t of s.topics) files.push([s.base + t.file, `Конспект: ${t.title}`]);
-    for (const q of s.quizzes) files.push([s.base + q.file, `Квиз: ${q.title}`]);
+    for (const q of s.quizzes) files.push([s.base + q.file, `Тест: ${q.title}`]);
     if (s.questions) files.push([s.base + s.questions, 'Вопросы к экзамену']);
     if (s.flashcards) files.push([s.base + s.flashcards, 'Карточки']);
     groups.push({ title: s.title, files });

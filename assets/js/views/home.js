@@ -96,7 +96,7 @@ export async function renderHome(app) {
 function contentSummary(st) {
   const bits = [
     st.topics.total && `${st.topics.done}/${st.topics.total} тем`,
-    st.quizzes.total && `${st.quizzes.total} ${plural(st.quizzes.total, 'квиз', 'квиза', 'квизов')}`,
+    st.quizzes.total && `${st.quizzes.total} ${plural(st.quizzes.total, 'тест', 'теста', 'тестов')}`,
     st.questions.total && `${st.questions.total} ${plural(st.questions.total, 'вопрос', 'вопроса', 'вопросов')}`,
   ].filter(Boolean);
   return bits.join(' · ') || 'материалов пока нет';

@@ -65,17 +65,17 @@ export async function renderQuiz(app, subjectId, quizId) {
     if (!quiz.questions.length) {
       app.innerHTML = `<div class="breadcrumbs"><a href="#/">Предметы</a> / <a href="#/s/${esc(s.id)}">${esc(s.title)}</a></div>
         <div class="page-head"><span class="label">Слабые места</span><h1>Ошибок пока нет</h1>
-        <p class="lead">Сюда попадают вопросы квизов, в которых вы ошиблись. Вопрос уходит отсюда, когда вы ответите на него верно два раза подряд.</p></div>
+        <p class="lead">Сюда попадают вопросы тестов, в которых вы ошиблись. Вопрос уходит отсюда, когда вы ответите на него верно два раза подряд.</p></div>
         <a class="btn" href="#/s/${esc(s.id)}">К предмету</a>`;
       return;
     }
   } else {
     const meta = s.quizzes.find((q) => q.id === quizId);
-    if (!meta) throw new Error(`Квиз «${quizId}» не найден`);
+    if (!meta) throw new Error(`Тест «${quizId}» не найден`);
     quiz = await getQuiz(s, meta);
   }
   const all = quiz.questions || [];
-  if (!all.length) throw new Error('В квизе нет вопросов');
+  if (!all.length) throw new Error('В тесте нет вопросов');
 
   let run;
 
@@ -123,7 +123,7 @@ export async function renderQuiz(app, subjectId, quizId) {
   }
 
   function header() {
-    return `<div class="breadcrumbs"><a href="#/">Предметы</a> / <a href="#/s/${esc(s.id)}">${esc(s.title)}</a> / Квиз</div>`;
+    return `<div class="breadcrumbs"><a href="#/">Предметы</a> / <a href="#/s/${esc(s.id)}">${esc(s.title)}</a> / Тест</div>`;
   }
 
   function draw() {

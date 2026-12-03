@@ -19,6 +19,60 @@ export async function renderSubject(app, id) {
   const days = daysUntil(s.exam?.date);
   const weakCount = Object.values(store.allAnswerStats(s.id)).filter(isWeak).length;
 
+
+  const onlineHTML = myLinks.length ? `<section class="section">
+      <div class="section-head"><h2>Онлайн-занятия</h2></div>
+      <ul class="rows">${myLinks.map((l) => `<li><a class="row" href="${esc(l.url)}" target="_blank" rel="noopener">
+        <span class="row-num">${['', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'][dayIndex(l.day)]}</span>
+        <span class="grow"><span class="row-title">${esc(l.type || 'Занятие')}</span><div class="row-sub mono">${esc(l.start)}${l.end ? `–${esc(l.end)}` : ''}${l.platform ? ` · ${esc(l.platform)}` : ''}</div></span>
+        <span class="row-end"><strong style="color:var(--primary)">подключиться ↗</strong></span>
+      </a></li>`).join('')}</ul>
+    </section>` : '';
+  const weekHTML_ = thisWeek ? `<section class="section this-week">
+      <div class="section-head" style="border-bottom:0"><h2>${nextWeek ? 'Эта и следующая неделя' : 'На этой неделе'}</h2><span class="aside"><a href="#/s/${esc(s.id)}/weeks">весь план по неделям</a></span></div>
+      ${weekHTML(s, thisWeek, { tt, current: curWeek, compact: true })}
+      ${nextWeek ? weekHTML(s, nextWeek, { tt, current: curWeek, compact: true }) : ''}
+    </section>` : '';
+  const midHTML = subjectMidtermsHTML(s);
+  const topicsHTML = s.topics.length ? `<section class="section">
+      <div class="section-head"><h2>Материалы</h2><span class="aside mono">${st.topics.done} из ${st.topics.total} изучено</span></div>
+      <ul class="rows">${s.topics.map((t, i) => {
+        const done = store.isTopicDone(s.id, t.id);
+        return `<li><a class="row" href="#/s/${esc(s.id)}/topic/${esc(t.id)}">
+          <span class="row-num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="grow"><span class="row-title">${esc(t.title)}</span>${t.summary ? `<div class="row-sub">${esc(t.summary)}</div>` : ''}</span>
+          <span class="row-end">${done ? '<span class="tick">✓ изучено</span>' : ''}</span>
+        </a></li>`;
+      }).join('')}</ul>
+    </section>` : '';
+  const testsHTML = `<section class="section" id="tests">
+      <div class="section-head"><h2>Тесты</h2>${st.quizzes.total ? `<span class="aside">средний лучший результат <span class="mono">${st.quizzes.avgBest}%</span></span>` : ''}</div>
+      ${s.quizzes.length ? `<ul class="rows">${s.quizzes.map((q, i) => {
+        const r = store.quizResult(s.id, q.id);
+        const cls = !r ? '' : r.best >= 80 ? 'ok' : r.best >= 50 ? 'warn' : 'bad';
+        return `<li><a class="row" href="#/s/${esc(s.id)}/quiz/${esc(q.id)}">
+          <span class="row-num">${q.id === 'exam' || q.id === 'full' ? '★' : `Т${i + 1}`}</span>
+          <span class="grow"><span class="row-title">${esc(q.title)}</span>${q.description ? `<div class="row-sub">${esc(q.description)}</div>` : ''}</span>
+          <span class="row-end">${r ? `<span class="tag ${cls}">лучший ${r.best}%</span>` : 'не пройден'}</span>
+        </a></li>`;
+      }).join('')}${weakCount ? `<li><a class="row" href="#/s/${esc(s.id)}/quiz/weak">
+          <span class="row-num" style="color:var(--bad)">!</span>
+          <span class="grow"><span class="row-title">Мои слабые места</span><div class="row-sub">Вопросы, в которых вы ошибались. Вопрос уходит из списка после двух верных ответов подряд.</div></span>
+          <span class="row-end"><span class="tag bad">${weakCount}</span></span>
+        </a></li>` : ''}</ul>` : '<div class="empty">Тестов пока нет.</div>'}
+    </section>`;
+  const testsFirst = !s.topics.length || /тест/i.test(s.exam?.type || '');
+  const sections = testsFirst
+    ? [testsHTML, onlineHTML, weekHTML_, midHTML, topicsHTML]
+    : [onlineHTML, weekHTML_, midHTML, topicsHTML, testsHTML];
+  const quick = [
+    s.quizzes.some((q) => q.id === 'exam') ? `<a class="btn primary" href="#/s/${esc(s.id)}/quiz/exam">Пробный экзамен</a>` : '',
+    s.quizzes.length ? `<button class="btn" type="button" data-scroll="tests">Тесты · ${s.quizzes.length}</button>` : '',
+    st.questions.total ? `<a class="btn" href="#/s/${esc(s.id)}/questions">Билеты · ${st.questions.total}</a>` : '',
+    st.cards.total ? `<a class="btn" href="#/s/${esc(s.id)}/cards">Карточки</a>` : '',
+    plan ? `<a class="btn" href="#/s/${esc(s.id)}/weeks">План по неделям</a>` : '',
+  ].filter(Boolean).join('');
+
   app.innerHTML = `
     <div class="breadcrumbs"><a href="#/">Предметы</a></div>
     <div class="page-head" style="--subject:${esc(s.color || '')}">
@@ -30,55 +84,12 @@ export async function renderSubject(app, id) {
         ${s.exam?.place ? `<span>${esc(s.exam.place)}</span>` : ''}
         ${s.teacher ? `<span>${esc(s.teacher)}</span>` : ''}
       </div>
-      ${s.description ? `<div class="lead" style="margin-top:var(--s4)">${md(s.description)}</div>` : ''}
+      ${quick ? `<div class="btn-row quick-actions">${quick}</div>` : ''}
       <div class="head-progress">${progressBar(st.readiness, `${st.readiness}% готов`)}</div>
+      ${s.description ? `<div class="lead small-lead" style="margin-top:var(--s4)">${md(s.description)}</div>` : ''}
     </div>
 
-    ${myLinks.length ? `<section class="section">
-      <div class="section-head"><h2>Онлайн-занятия</h2></div>
-      <ul class="rows">${myLinks.map((l) => `<li><a class="row" href="${esc(l.url)}" target="_blank" rel="noopener">
-        <span class="row-num">${['', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'][dayIndex(l.day)]}</span>
-        <span class="grow"><span class="row-title">${esc(l.type || 'Занятие')}</span><div class="row-sub mono">${esc(l.start)}${l.end ? `–${esc(l.end)}` : ''}${l.platform ? ` · ${esc(l.platform)}` : ''}</div></span>
-        <span class="row-end"><strong style="color:var(--primary)">подключиться ↗</strong></span>
-      </a></li>`).join('')}</ul>
-    </section>` : ''}
-
-    ${thisWeek ? `<section class="section this-week">
-      <div class="section-head" style="border-bottom:0"><h2>${nextWeek ? 'Эта и следующая неделя' : 'На этой неделе'}</h2><span class="aside"><a href="#/s/${esc(s.id)}/weeks">весь план по неделям</a></span></div>
-      ${weekHTML(s, thisWeek, { tt, current: curWeek, compact: true })}
-      ${nextWeek ? weekHTML(s, nextWeek, { tt, current: curWeek, compact: true }) : ''}
-    </section>` : ''}
-
-    ${subjectMidtermsHTML(s)}
-
-    <section class="section">
-      <div class="section-head"><h2>Материалы</h2><span class="aside mono">${st.topics.done} из ${st.topics.total} изучено</span></div>
-      ${s.topics.length ? `<ul class="rows">${s.topics.map((t, i) => {
-        const done = store.isTopicDone(s.id, t.id);
-        return `<li><a class="row" href="#/s/${esc(s.id)}/topic/${esc(t.id)}">
-          <span class="row-num">${String(i + 1).padStart(2, '0')}</span>
-          <span class="grow"><span class="row-title">${esc(t.title)}</span>${t.summary ? `<div class="row-sub">${esc(t.summary)}</div>` : ''}</span>
-          <span class="row-end">${done ? '<span class="tick">✓ изучено</span>' : ''}</span>
-        </a></li>`;
-      }).join('')}</ul>` : '<div class="empty">Материалы ещё не добавлены.</div>'}
-    </section>
-
-    <section class="section">
-      <div class="section-head"><h2>Квизы</h2>${st.quizzes.total ? `<span class="aside">средний лучший результат <span class="mono">${st.quizzes.avgBest}%</span></span>` : ''}</div>
-      ${s.quizzes.length ? `<ul class="rows">${s.quizzes.map((q, i) => {
-        const r = store.quizResult(s.id, q.id);
-        const cls = !r ? '' : r.best >= 80 ? 'ok' : r.best >= 50 ? 'warn' : 'bad';
-        return `<li><a class="row" href="#/s/${esc(s.id)}/quiz/${esc(q.id)}">
-          <span class="row-num">К${i + 1}</span>
-          <span class="grow"><span class="row-title">${esc(q.title)}</span>${q.description ? `<div class="row-sub">${esc(q.description)}</div>` : ''}</span>
-          <span class="row-end">${r ? `<span class="tag ${cls}">лучший ${r.best}%</span>` : 'не пройден'}</span>
-        </a></li>`;
-      }).join('')}${weakCount ? `<li><a class="row" href="#/s/${esc(s.id)}/quiz/weak">
-          <span class="row-num" style="color:var(--bad)">!</span>
-          <span class="grow"><span class="row-title">Мои слабые места</span><div class="row-sub">Вопросы, в которых вы ошибались. Вопрос уходит из списка после двух верных ответов подряд.</div></span>
-          <span class="row-end"><span class="tag bad">${weakCount}</span></span>
-        </a></li>` : ''}</ul>` : '<div class="empty">Квизов пока нет.</div>'}
-    </section>
+    ${sections.join('\n')}
 
     <div class="sheet-grid">
       ${plan ? `<a class="sheet" href="#/s/${esc(s.id)}/weeks">
@@ -114,6 +125,7 @@ export async function renderSubject(app, id) {
   `;
 
   bindTaskChecks(app, s);
+  app.querySelectorAll('[data-scroll]').forEach((b) => b.addEventListener('click', () => app.querySelector(`#${b.dataset.scroll}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
   app.querySelector('#reset').addEventListener('click', () => {
     if (confirm(`Сбросить весь прогресс по предмету «${s.title}»?`)) {
       store.resetSubject(s.id);

@@ -21,7 +21,7 @@ export async function renderTopic(app, subjectId, topicId) {
 
       <div class="btn-row">
         <button class="btn ${done ? 'ok on' : 'primary'}" id="toggle-done" type="button">${done ? '✓ Изучено' : 'Отметить как изученное'}</button>
-        ${relatedQuizzes.map((q) => `<a class="btn" href="#/s/${esc(s.id)}/quiz/${esc(q.id)}">Квиз: ${esc(q.title)}</a>`).join('')}
+        ${relatedQuizzes.map((q) => `<a class="btn" href="#/s/${esc(s.id)}/quiz/${esc(q.id)}">Тест: ${esc(q.title)}</a>`).join('')}
       </div>
 
       <nav class="pager" aria-label="Темы">

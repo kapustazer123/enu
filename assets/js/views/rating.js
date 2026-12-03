@@ -16,7 +16,7 @@ export async function renderRating(app, params) {
     <div class="page-head">
       <span class="label">Рейтинг</span>
       <h1>Готовность к сессии</h1>
-      <p class="lead">Средняя готовность по предметам: изученные темы, результаты квизов, выученные карточки и билеты.${auth.user ? '' : ' <a href="#/account?mode=register">Зарегистрируйтесь</a>, чтобы попасть в рейтинг.'}</p>
+      <p class="lead">Средняя готовность по предметам: изученные темы, результаты тестов, выученные карточки и билеты.${auth.user ? '' : ' <a href="#/account?mode=register">Зарегистрируйтесь</a>, чтобы попасть в рейтинг.'}</p>
     </div>`;
 
   if (data.error) {

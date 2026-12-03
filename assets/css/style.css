@@ -504,3 +504,8 @@ a.rk-notice { display: block; margin-top: var(--s5); color: var(--ink); text-dec
 a.rk-notice:hover { background: var(--sheet); }
 a.rk-notice .small { margin-top: var(--s1); }
 details.rk.past { opacity: .6; }
+
+.quick-actions { margin-top: var(--s4); }
+#tests { scroll-margin-top: var(--s4); }
+.small-lead { font-size: 1rem; }
+@media (max-width: 720px) { .quick-actions .btn { flex: 1 1 auto; } }

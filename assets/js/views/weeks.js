@@ -25,8 +25,8 @@ export function weekHTML(s, w, { tt, current, compact = false } = {}) {
       <span class="label">${label}</span>
       <div class="wk-title">${esc(item.title)}</div>
       ${!compact && item.details ? `<div class="small muted">${esc(item.details)}</div>` : ''}
-      ${item.task ? `<div class="small">${esc(item.task)}</div>` : ''}
-      ${item.format ? `<div class="small muted">Формат: ${esc(item.format)}</div>` : ''}
+      ${!compact && item.task ? `<div class="small">${esc(item.task)}</div>` : ''}
+      ${!compact && item.format ? `<div class="small muted">Формат: ${esc(item.format)}</div>` : ''}
       ${extra}
     </div>` : '';
   const siwExtra = w.siw ? `
@@ -41,7 +41,7 @@ export function weekHTML(s, w, { tt, current, compact = false } = {}) {
         ${current != null && w.week === current + 1 ? '<span class="tag">следующая неделя</span>' : ''}
         ${w.control ? `<span class="tag warn">${esc(w.control.length > 60 ? 'контроль' : w.control)}</span>` : ''}
       </div>
-      ${w.control && w.control.length > 60 ? `<div class="small" style="margin:0 0 var(--s2)">${md(w.control)}</div>` : ''}
+      ${!compact && w.control && w.control.length > 60 ? `<div class="small" style="margin:0 0 var(--s2)">${md(w.control)}</div>` : ''}
       <div class="wk-grid">
         ${cell('Лекция', w.lecture)}
         ${cell('Практика', w.practice)}
