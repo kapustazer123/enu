@@ -18,6 +18,12 @@
       "file": "quizzes/exam.json"
     },
     {
+      "id": "full",
+      "title": "Full session test: all 300 questions",
+      "description": "The whole teacher's bank in random order · progress is not saved mid-test",
+      "file": "quizzes/full.json"
+    },
+    {
       "id": "rk2",
       "title": "Midterm 2 practice: 30 questions from lectures 8–13",
       "description": "Random set from bank questions 151–300 · which lectures RK2 covers is an assumption",
