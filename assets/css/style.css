@@ -536,3 +536,9 @@ details.rk.past { opacity: .6; }
   .konspekt { font-size: 1rem; }
   .konspekt-ru pre { font-size: .75rem; padding: var(--s3); }
 }
+/* Короткие конспекты: плотнее, но шрифт не мельче */
+.konspekt { line-height: 1.55; }
+.konspekt h2 { margin: var(--s5) 0 var(--s2); padding-top: var(--s3); font-size: 1.0625rem; }
+.konspekt ul { margin: 0 0 var(--s3); padding-left: 1.2em; }
+.konspekt li { margin-bottom: var(--s1); }
+.konspekt p { margin-bottom: var(--s3); }
