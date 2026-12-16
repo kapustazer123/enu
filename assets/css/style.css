@@ -521,3 +521,18 @@ details.rk.past { opacity: .6; }
   .prose.sheet.konspekt { padding: 0; border: 0; background: none; }
   .konspekt pre { font-size: .75rem; line-height: 1.55; padding: var(--s3); margin: 0; }
 }
+
+/* Английский конспект — текст для чтения */
+.konspekt { font-size: 1.0625rem; line-height: 1.7; }
+.konspekt h2 { font-size: 1.25rem; margin: var(--s6) 0 var(--s3); padding-top: var(--s4); border-top: 1px solid var(--rule); }
+.konspekt h3 { font-size: 1.0625rem; margin: var(--s5) 0 var(--s2); }
+.konspekt > p:first-child strong:first-child { color: var(--primary); }
+.konspekt li { margin-bottom: var(--s2); }
+.konspekt li::marker { color: var(--ink-2); }
+.orig-notes { margin-top: var(--s4); max-width: var(--measure); }
+.orig-notes summary { cursor: pointer; color: var(--ink-2); font-size: var(--fs-small); padding: var(--s2) 0; min-height: 44px; display: flex; align-items: center; }
+.konspekt-ru pre { white-space: pre-wrap; hyphens: none; font-size: .8125rem; line-height: 1.55; background: var(--sheet-2); padding: var(--s3) var(--s4); border-left: 3px solid var(--marker); }
+@media (max-width: 720px) {
+  .konspekt { font-size: 1rem; }
+  .konspekt-ru pre { font-size: .75rem; padding: var(--s3); }
+}

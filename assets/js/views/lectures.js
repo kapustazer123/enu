@@ -58,6 +58,7 @@ export async function renderLecture(app, subjectId, lectureId, params) {
         ${l.slides ? `<button type="button" role="tab" data-tab="slides" class="${tab === 'slides' ? 'active' : ''}" aria-selected="${tab === 'slides'}">Слайды<span class="count">${l.slidesCount || ''}</span></button>` : ''}
       </div>
       <article class="prose sheet ${tab === 'notes' ? 'konspekt' : 'slides-text'}">${md(tab === 'notes' ? l.notes : l.slides)}</article>
+      ${tab === 'notes' && l.notesRu ? `<details class="orig-notes"><summary>Оригинал конспекта (RU)</summary><div class="prose konspekt-ru">${md(l.notesRu)}</div></details>` : ''}
       <div class="btn-row">
         <button class="btn ${read ? 'ok on' : 'primary'}" id="toggle-read" type="button">${read ? '✓ Прочитано' : 'Отметить как прочитанное'}</button>
       </div>
