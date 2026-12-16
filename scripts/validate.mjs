@@ -111,6 +111,7 @@ if (portal) {
       for (const l of data?.lectures || []) {
         stats.lectures = (stats.lectures || 0) + 1;
         if (!l.title || (!l.notes && !l.slides)) errors.push(`${where}/${s.lectures}: лекция ${l.id} без title или текста`);
+        if (l.short && typeof l.short !== 'string') errors.push(`${where}/${s.lectures}: лекция ${l.id}: short должен быть строкой`);
       }
     }
     if (s.weeks) {

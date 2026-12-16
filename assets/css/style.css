@@ -542,3 +542,12 @@ details.rk.past { opacity: .6; }
 .konspekt ul { margin: 0 0 var(--s3); padding-left: 1.2em; }
 .konspekt li { margin-bottom: var(--s1); }
 .konspekt p { margin-bottom: var(--s3); }
+
+/* Шпаргалки */
+.cheat ul { padding-left: 1.1em; }
+.cheat li { margin-bottom: 2px; }
+.cheat > p:first-child { margin-bottom: var(--s2); }
+.cheat-item { padding: var(--s5) 0; border-bottom: 1px solid var(--rule); max-width: var(--reading); }
+.cheat-item h2 { font-size: 1.125rem; margin: 0 0 var(--s2); }
+.cheat-item h2 a { color: var(--ink); text-decoration: none; }
+.cheat-item h2 a:hover { color: var(--primary); text-decoration: underline; }

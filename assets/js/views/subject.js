@@ -64,7 +64,7 @@ export async function renderSubject(app, id) {
     </section>`;
   const lecRead = lec ? lec.lectures.filter((l) => store.isTaskDone(s.id, `lec-${l.id}`)).length : 0;
   const lecturesHTML = lec ? `<section class="section" id="lectures">
-      <div class="section-head"><h2>Конспекты лекций</h2><span class="aside mono">${lecRead} из ${lec.lectures.length} прочитано</span></div>
+      <div class="section-head"><h2>Конспекты лекций</h2><span class="aside">${lec.lectures.some((l) => l.short) ? `<a href="#/s/${esc(s.id)}/cheatsheet">все шпаргалки</a> · ` : ''}<span class="mono">${lecRead} из ${lec.lectures.length}</span></span></div>
       ${lectureRowsHTML(s, lec.lectures)}
     </section>` : '';
   const testsFirst = !s.topics.length || /тест/i.test(s.exam?.type || '');
