@@ -35,7 +35,11 @@
         "Off-season festivals",
         "Closing the site in winter"
       ],
-      "answer": [0, 1, 2],
+      "answer": [
+        0,
+        1,
+        2
+      ],
       "explain": "Topic 9: dynamic pricing, after-hours night tours and off-season (winter) festivals balance the visitor load."
     },
     {
@@ -102,7 +106,7 @@
         "There is no multiplier effect"
       ],
       "answer": 1,
-      "explain": "Topic 11: 1.8x–2.5x; every $1 in conservation yields up to $2.50 in indirect regional returns."
+      "explain": "Topic 11: 1.8x–2.5x; every \\$1 in conservation yields up to \\$2.50 in indirect regional returns."
     },
     {
       "type": "multiple",
@@ -113,7 +117,11 @@
         "Economic displacement of residents",
         "Higher local employment in crafts"
       ],
-      "answer": [0, 1, 2],
+      "answer": [
+        0,
+        1,
+        2
+      ],
       "explain": "Topic 11: the three risks are physical degradation, authenticity loss and economic displacement. Craft jobs are a benefit, not a risk."
     },
     {
@@ -149,7 +157,11 @@
         "Zero-trace staging with freestanding rigs",
         "Acoustic and light limits"
       ],
-      "answer": [1, 2, 3],
+      "answer": [
+        1,
+        2,
+        3
+      ],
       "explain": "Topic 12: carrying capacity (timed entry), zero-trace staging (freestanding rigs, no drilling into masonry) and controlled sound and light levels."
     },
     {

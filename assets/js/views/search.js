@@ -1,4 +1,4 @@
-import { getAllSubjects, getTopicText, getFlashcards, getQuestions } from '../content.js';
+import { getAllSubjects, getTopicText, getFlashcards, getQuestions, getLectures } from '../content.js';
 import { esc } from '../utils.js';
 
 // Простой полнотекстовый поиск по темам, вопросам и карточкам всех предметов.
@@ -7,11 +7,13 @@ async function buildIndex() {
   const { subjects } = await getAllSubjects();
   const docs = [];
   await Promise.all(subjects.map(async (s) => {
-    const [texts, cards, questions] = await Promise.all([
+    const [texts, cards, questions, lec] = await Promise.all([
       Promise.all(s.topics.map((t) => getTopicText(s, t).catch(() => ''))),
       getFlashcards(s).catch(() => []),
       getQuestions(s).catch(() => []),
+      getLectures(s).catch(() => null),
     ]);
+    (lec?.lectures || []).forEach((l) => docs.push({ kind: 'Лекция', subject: s, title: l.title, text: `${l.title}\n${l.subtitle || ''}\n${l.notes || ''}\n${l.slides || ''}`, href: `#/s/${s.id}/lecture/${l.id}` }));
     s.topics.forEach((t, i) => docs.push({ kind: 'Тема', subject: s, title: t.title, text: texts[i], href: `#/s/${s.id}/topic/${t.id}` }));
     questions.forEach((q) => docs.push({ kind: 'Билет', subject: s, title: `${q.id}. ${q.q}`, text: `${q.q}\n${q.a || ''}`, href: `#/s/${s.id}/questions` }));
     cards.forEach((c) => docs.push({ kind: 'Карточка', subject: s, title: c.front, text: `${c.front}\n${c.back}`, href: `#/s/${s.id}/cards` }));

@@ -51,7 +51,7 @@ Heritage is an economic driver that creates jobs and income, but over-commercial
 
 ## Examples
 
-- **Multiplier:** the average economic multiplier for heritage investment is **1.8x–2.5x** – every $1 invested in conservation yields up to $2.50 in indirect regional returns.
+- **Multiplier:** the average economic multiplier for heritage investment is **1.8x–2.5x** – every \$1 invested in conservation yields up to \$2.50 in indirect regional returns.
 - **Target revenue allocation model:**
 
 | Use of heritage revenue | Share |

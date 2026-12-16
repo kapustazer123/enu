@@ -104,6 +104,15 @@ if (portal) {
       if (!m.name || !m.start) errors.push(`${where}: рубежка ${i + 1} — нужны name и start`);
       if (m.quiz && !(s.quizzes || []).some((q) => q.id === m.quiz)) errors.push(`${where}: рубежка ${i + 1} ссылается на несуществующий квиз «${m.quiz}»`);
     }
+    if (s.lectures) {
+      const data = readJSON(join(dir, s.lectures));
+      if (data && !Array.isArray(data.lectures)) errors.push(`${where}/${s.lectures}: нет массива lectures`);
+      uniqueIds(data?.lectures || [], `${where}/${s.lectures}`);
+      for (const l of data?.lectures || []) {
+        stats.lectures = (stats.lectures || 0) + 1;
+        if (!l.title || (!l.notes && !l.slides)) errors.push(`${where}/${s.lectures}: лекция ${l.id} без title или текста`);
+      }
+    }
     if (s.weeks) {
       const plan = readJSON(join(dir, s.weeks));
       const list = plan?.weeks;
@@ -154,7 +163,7 @@ if (existsSync(ttPath)) {
 
 for (const w of warnings) console.log(`⚠️  ${w}`);
 for (const e of errors) console.log(`❌ ${e}`);
-console.log(`\nПредметов: ${stats.subjects}, тем: ${stats.topics}, квизов: ${stats.quizzes} (вопросов: ${stats.questions}), карточек: ${stats.cards}, экзаменационных вопросов: ${stats.examQuestions}, занятий в расписании: ${stats.lessons || 0}, недель в планах: ${stats.weeks || 0}`);
+console.log(`\nПредметов: ${stats.subjects}, тем: ${stats.topics}, квизов: ${stats.quizzes} (вопросов: ${stats.questions}), карточек: ${stats.cards}, экзаменационных вопросов: ${stats.examQuestions}, занятий в расписании: ${stats.lessons || 0}, недель в планах: ${stats.weeks || 0}, лекций: ${stats.lectures || 0}`);
 if (errors.length) {
   console.log(`\nНайдено ошибок: ${errors.length}`);
   process.exit(1);

@@ -135,5 +135,6 @@
       "source": "syllabus"
     }
   ],
+  "lectures": "lectures.json",
   "links": []
 }

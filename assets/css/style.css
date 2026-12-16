@@ -237,7 +237,7 @@ a.sheet:hover h3 { color: var(--primary); }
 /* ---------- Конспект ---------- */
 .prose { max-width: var(--measure); overflow-wrap: break-word; }
 .prose.sheet { max-width: none; }
-.prose.sheet > * { max-width: var(--measure); }
+.prose.sheet > * { max-width: min(var(--measure), 100%); }
 /* Страницы для чтения (конспект, квиз) — узкая колонка, даже на широкой сетке */
 #app > div:has(> article.prose), #app > div:has(> .quiz-head), #app > div:has(> .sheet.result) { max-width: var(--reading); }
 .nowrap { white-space: nowrap; }
@@ -509,3 +509,15 @@ details.rk.past { opacity: .6; }
 #tests { scroll-margin-top: var(--s4); }
 .small-lead { font-size: 1rem; }
 @media (max-width: 720px) { .quick-actions .btn { flex: 1 1 auto; } }
+
+/* ---------- Конспекты лекций ---------- */
+.konspekt pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9375rem; line-height: 1.6; background: var(--sheet-2); padding: var(--s4) var(--s5); border-left: 3px solid var(--marker); }
+.konspekt pre code { font-family: var(--font-mono); }
+.slides-text h3 { font: 500 var(--fs-label)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: var(--s6) 0 var(--s2); padding-top: var(--s4); border-top: 1px solid var(--rule); }
+.slides-text h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+#lectures { scroll-margin-top: var(--s4); }
+.konspekt pre { hyphens: none; -webkit-hyphens: none; overflow-wrap: break-word; }
+@media (max-width: 720px) {
+  .prose.sheet.konspekt { padding: 0; border: 0; background: none; }
+  .konspekt pre { font-size: .75rem; line-height: 1.55; padding: var(--s3); margin: 0; }
+}

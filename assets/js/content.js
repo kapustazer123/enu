@@ -85,3 +85,9 @@ export async function getWeeks(subject) {
   if (!subject.weeks) return null;
   return fetchJSON(subject.base + subject.weeks);
 }
+
+/** Конспекты лекций (content/<id>/lectures.json): текст слайдов и краткий конспект. Если нет — null. */
+export async function getLectures(subject) {
+  if (!subject.lectures) return null;
+  return fetchJSON(subject.base + subject.lectures);
+}

@@ -15,6 +15,7 @@ import { renderAccount } from './views/account.js';
 import { renderRating } from './views/rating.js';
 import { renderAdmin } from './views/admin.js';
 import { renderWeeks } from './views/weeks.js';
+import { renderLectures, renderLecture } from './views/lectures.js';
 import { auth } from './auth.js';
 import { setSummaryProvider } from './store.js';
 import { summaryForRating } from './progress.js';
@@ -33,6 +34,8 @@ const routes = [
   [/^\/s\/([\w-]+)\/cards$/, renderCards],
   [/^\/s\/([\w-]+)\/questions$/, renderQuestions],
   [/^\/s\/([\w-]+)\/weeks$/, renderWeeks],
+  [/^\/s\/([\w-]+)\/lectures$/, renderLectures],
+  [/^\/s\/([\w-]+)\/lecture\/([\w-]+)$/, renderLecture],
 ];
 
 const app = document.getElementById('app');

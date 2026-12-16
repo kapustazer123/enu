@@ -1,4 +1,5 @@
-import { getSubject, getWeeks, getTimetable } from '../content.js';
+import { getSubject, getWeeks, getTimetable, getLectures } from '../content.js';
+import { lectureRowsHTML } from './lectures.js';
 import { weekHTML, bindTaskChecks } from './weeks.js';
 import { subjectMidtermsHTML } from './midterms.js';
 import { currentWeekNumber } from '../timetable.js';
@@ -11,7 +12,7 @@ import { dayIndex } from '../timetable.js';
 
 export async function renderSubject(app, id) {
   const s = await getSubject(id);
-  const [st, linkData, plan, tt] = await Promise.all([subjectStats(s), getLessonLinks(), getWeeks(s).catch(() => null), getTimetable().catch(() => null)]);
+  const [st, linkData, plan, tt, lec] = await Promise.all([subjectStats(s), getLessonLinks(), getWeeks(s).catch(() => null), getTimetable().catch(() => null), getLectures(s).catch(() => null)]);
   const curWeek = currentWeekNumber(tt);
   const thisWeek = plan && curWeek ? plan.weeks.find((w) => w.week === curWeek) : null;
   const nextWeek = plan && curWeek ? plan.weeks.find((w) => w.week === curWeek + 1) : null;
@@ -35,7 +36,7 @@ export async function renderSubject(app, id) {
     </section>` : '';
   const midHTML = subjectMidtermsHTML(s);
   const topicsHTML = s.topics.length ? `<section class="section">
-      <div class="section-head"><h2>Материалы</h2><span class="aside mono">${st.topics.done} из ${st.topics.total} изучено</span></div>
+      <div class="section-head"><h2>${lec ? 'Учебные заметки (EN)' : 'Материалы'}</h2><span class="aside mono">${st.topics.done} из ${st.topics.total} изучено</span></div>
       <ul class="rows">${s.topics.map((t, i) => {
         const done = store.isTopicDone(s.id, t.id);
         return `<li><a class="row" href="#/s/${esc(s.id)}/topic/${esc(t.id)}">
@@ -61,12 +62,18 @@ export async function renderSubject(app, id) {
           <span class="row-end"><span class="tag bad">${weakCount}</span></span>
         </a></li>` : ''}</ul>` : '<div class="empty">Тестов пока нет.</div>'}
     </section>`;
+  const lecRead = lec ? lec.lectures.filter((l) => store.isTaskDone(s.id, `lec-${l.id}`)).length : 0;
+  const lecturesHTML = lec ? `<section class="section" id="lectures">
+      <div class="section-head"><h2>Конспекты лекций</h2><span class="aside mono">${lecRead} из ${lec.lectures.length} прочитано</span></div>
+      ${lectureRowsHTML(s, lec.lectures)}
+    </section>` : '';
   const testsFirst = !s.topics.length || /тест/i.test(s.exam?.type || '');
   const sections = testsFirst
-    ? [testsHTML, onlineHTML, weekHTML_, midHTML, topicsHTML]
-    : [onlineHTML, weekHTML_, midHTML, topicsHTML, testsHTML];
+    ? [testsHTML, lecturesHTML, onlineHTML, weekHTML_, midHTML, topicsHTML]
+    : [lecturesHTML, onlineHTML, weekHTML_, midHTML, topicsHTML, testsHTML];
   const quick = [
     s.quizzes.some((q) => q.id === 'exam') ? `<a class="btn primary" href="#/s/${esc(s.id)}/quiz/exam">Пробный экзамен</a>` : '',
+    lec ? `<a class="btn ${s.quizzes.some((q) => q.id === 'exam') ? '' : 'primary'}" href="#/s/${esc(s.id)}/lectures">Конспекты · ${lec.lectures.length}</a>` : '',
     s.quizzes.length ? `<button class="btn" type="button" data-scroll="tests">Тесты · ${s.quizzes.length}</button>` : '',
     st.questions.total ? `<a class="btn" href="#/s/${esc(s.id)}/questions">Билеты · ${st.questions.total}</a>` : '',
     st.cards.total ? `<a class="btn" href="#/s/${esc(s.id)}/cards">Карточки</a>` : '',
