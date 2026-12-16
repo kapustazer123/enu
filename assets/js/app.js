@@ -133,7 +133,7 @@ document.addEventListener('visibilitychange', () => {
   else if (Date.now() - hiddenAt > 30000) checkVersion();
 });
 window.addEventListener('pageshow', (e) => { if (e.persisted) checkVersion(); });
-setInterval(() => { if (document.visibilityState === 'visible') checkVersion(); }, 10 * 60 * 1000);
+setInterval(() => { if (document.visibilityState === 'visible') checkVersion(); }, 3 * 60 * 1000);
 
 window.addEventListener('hashchange', router);
 drawAccountLink(null);
