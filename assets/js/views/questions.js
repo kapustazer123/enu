@@ -8,62 +8,115 @@ const STATUSES = [
   ['unknown', 'Не знаю', 'bad'],
 ];
 
-export async function renderQuestions(app, subjectId) {
+export async function renderQuestions(app, subjectId, params) {
   const s = await getSubject(subjectId);
   const questions = await getQuestions(s);
+  const byId = new Map(questions.map((q) => [String(q.id), q]));
   const topicTitle = Object.fromEntries(s.topics.map((t) => [t.id, t.title]));
-  let filter = 'all';
-  let openId = null;
+  // Официальные билеты (если есть): [{ n, q: [id] }]
+  const tickets = (s.tickets?.list || [])
+    .map((t) => ({ n: t.n, qs: t.q.map((id) => byId.get(String(id))).filter(Boolean) }))
+    .filter((t) => t.qs.length);
+  const hasTickets = tickets.length > 0;
 
-  const count = (st) => questions.filter((q) => (store.questionStatus(s.id, q.id) || 'none') === st).length;
+  let filter = 'all';
+  let view = hasTickets ? 'tickets' : 'list';
+  let drawn = null; // номер вытянутого билета
+  let openId = null;
+  const pn = Number(params?.get('t'));
+  if (hasTickets && tickets.some((t) => t.n === pn)) drawn = pn;
+
+  const statusOf = (q) => store.questionStatus(s.id, q.id) || 'none';
+  const count = (st) => questions.filter((q) => statusOf(q) === st).length;
+  const passes = (q) => filter === 'all' || statusOf(q) === filter;
+
+  function qaHTML(q, num) {
+    const st = store.questionStatus(s.id, q.id);
+    const stMeta = STATUSES.find(([k]) => k === st);
+    return `<details class="qa" data-id="${esc(q.id)}" ${openId === q.id ? 'open' : ''}>
+      <summary>
+        <span class="row-num">${esc(num)}</span>
+        <span class="grow"><span class="row-title" style="font-weight:500">${mdInline(q.q)}</span>${q.topic && topicTitle[q.topic] ? `<div class="row-sub">${esc(topicTitle[q.topic])}</div>` : ''}</span>
+        ${store.note(s.id, q.id) ? '<span class="tag">заметка</span>' : ''}
+        ${stMeta ? `<span class="tag ${stMeta[2]}">${stMeta[1]}</span>` : ''}
+        <span class="chev" aria-hidden="true">›</span>
+      </summary>
+      <div class="answer">
+        ${q.a ? `<div class="prose">${md(q.a)}</div>` : '<p class="small muted">Ответ ещё не добавлен — подготовьте его сами и отметьте, насколько уверенно знаете.</p>'}
+        ${q.topic && topicTitle[q.topic] ? `<p class="small" style="margin-top:var(--s3)"><a href="#/s/${esc(s.id)}/topic/${esc(q.topic)}">Открыть тему «${esc(topicTitle[q.topic])}»</a></p>` : ''}
+        <div class="status-btns">
+          ${STATUSES.map(([k, label, cls]) => `<button class="btn sm ${cls} ${st === k ? 'on' : ''}" type="button" data-set="${k}" data-q="${esc(q.id)}" aria-pressed="${st === k}">${label}</button>`).join('')}
+        </div>
+        <label class="note-box"><span class="label">Моя заметка</span>
+          <textarea class="input" data-note="${esc(q.id)}" maxlength="5000" placeholder="Дополнение к ответу, что спросил преподаватель, что не забыть…">${esc(store.note(s.id, q.id))}</textarea>
+        </label>
+      </div>
+    </details>`;
+  }
+
+  function ticketHTML(t, all = false) {
+    const qs = all ? t.qs : t.qs.filter(passes);
+    if (!qs.length) return '';
+    const known = t.qs.filter((q) => statusOf(q) === 'known').length;
+    return `<section class="ticket ${drawn === t.n ? 'drawn' : ''}" id="ticket-${t.n}">
+      <div class="ticket-head">
+        <h2>${all ? 'Вопросы билета' : `Билет № ${t.n}`}</h2>
+        <span class="mono small ${known === t.qs.length ? 'ok-text' : 'muted'}">${known}/${t.qs.length} знаю</span>
+      </div>
+      ${qs.map((q) => qaHTML(q, `${t.qs.indexOf(q) + 1}`)).join('')}
+    </section>`;
+  }
+
+  function bodyHTML() {
+    if (!questions.length) return '<div class="empty">Вопросов пока нет.</div>';
+    if (drawn) {
+      const t = tickets.find((x) => x.n === drawn);
+      return `<div class="drawn-bar">
+          <p class="small">Ответьте на 3 вопроса вслух или письменно, потом раскройте каждый и сверьтесь с ответом.</p>
+          <div class="btn-row">
+            <button class="btn sm primary" type="button" data-draw>Другой билет</button>
+            <button class="btn sm" type="button" data-all-tickets>Все билеты</button>
+          </div>
+        </div>
+        ${ticketHTML(t, true)}`;
+    }
+    if (view === 'tickets') {
+      const html = tickets.map((t) => ticketHTML(t)).join('');
+      return html || '<div class="empty">В этой категории вопросов нет.</div>';
+    }
+    const visible = questions.filter(passes);
+    return visible.length ? visible.map((q) => qaHTML(q, String(q.id).padStart(2, '0'))).join('')
+      : '<div class="empty">В этой категории вопросов нет.</div>';
+  }
 
   function draw() {
-    const visible = questions.filter((q) => filter === 'all' || (store.questionStatus(s.id, q.id) || 'none') === filter);
     const known = count('known');
-
     app.innerHTML = `
       <div class="breadcrumbs"><a href="#/">Предметы</a> / <a href="#/s/${esc(s.id)}">${esc(s.title)}</a></div>
       <div class="page-head" style="margin-bottom:var(--s5)">
-        <span class="label">Билеты</span>
-        <h1>Вопросы к экзамену</h1>
-        <div class="head-progress">${progressBar(pct(known, questions.length), `${known}/${questions.length}`)}</div>
+        <span class="label">Билеты${hasTickets ? ` · ${tickets.length} билетов по ${tickets[0].qs.length} вопроса` : ''}</span>
+        <h1>${drawn ? `Билет № ${drawn}` : 'Вопросы к экзамену'}</h1>
+        ${hasTickets && s.tickets.source && !drawn ? `<p class="small muted">${esc(s.tickets.source)}</p>` : ''}
+        ${drawn ? '' : `<div class="head-progress">${progressBar(pct(known, questions.length), `${known}/${questions.length}`)}</div>`}
       </div>
-      <div class="toolbar">
-        <div class="tabs" role="tablist">
-          <button type="button" data-filter="all" class="${filter === 'all' ? 'active' : ''}">Все<span class="count">${questions.length}</span></button>
-          ${STATUSES.map(([k, label]) => `<button type="button" data-filter="${k}" class="${filter === k ? 'active' : ''}">${label}<span class="count">${count(k)}</span></button>`).join('')}
-          <button type="button" data-filter="none" class="${filter === 'none' ? 'active' : ''}">Без отметки<span class="count">${count('none')}</span></button>
-        </div>
-        <button class="btn sm" type="button" id="random">Случайный билет</button>
+      ${drawn ? '' : `<div class="toolbar">
+        ${hasTickets ? `<div class="tabs" role="tablist">
+          <button type="button" data-view="tickets" class="${view === 'tickets' ? 'active' : ''}">По билетам</button>
+          <button type="button" data-view="list" class="${view === 'list' ? 'active' : ''}">Все вопросы подряд</button>
+        </div>` : ''}
+        <button class="btn sm primary" type="button" data-draw>${hasTickets ? 'Вытянуть билет' : 'Случайный вопрос'}</button>
       </div>
-      ${!questions.length ? '<div class="empty">Вопросов пока нет.</div>'
-        : !visible.length ? '<div class="empty">В этой категории вопросов нет.</div>'
-        : visible.map((q) => {
-          const st = store.questionStatus(s.id, q.id);
-          const stMeta = STATUSES.find(([k]) => k === st);
-          return `<details class="qa" data-id="${esc(q.id)}" ${openId === q.id ? 'open' : ''}>
-            <summary>
-              <span class="row-num">${esc(String(q.id).padStart(2, '0'))}</span>
-              <span class="grow"><span class="row-title" style="font-weight:500">${mdInline(q.q)}</span>${q.topic && topicTitle[q.topic] ? `<div class="row-sub">${esc(topicTitle[q.topic])}</div>` : ''}</span>
-              ${store.note(s.id, q.id) ? '<span class="tag">заметка</span>' : ''}
-              ${stMeta ? `<span class="tag ${stMeta[2]}">${stMeta[1]}</span>` : ''}
-              <span class="chev" aria-hidden="true">›</span>
-            </summary>
-            <div class="answer">
-              ${q.a ? `<div class="prose">${md(q.a)}</div>` : '<p class="small muted">Ответ ещё не добавлен — подготовьте его сами и отметьте, насколько уверенно знаете.</p>'}
-              ${q.topic && topicTitle[q.topic] ? `<p class="small" style="margin-top:var(--s3)"><a href="#/s/${esc(s.id)}/topic/${esc(q.topic)}">Открыть тему «${esc(topicTitle[q.topic])}»</a></p>` : ''}
-              <div class="status-btns">
-                ${STATUSES.map(([k, label, cls]) => `<button class="btn sm ${cls} ${st === k ? 'on' : ''}" type="button" data-set="${k}" data-q="${esc(q.id)}" aria-pressed="${st === k}">${label}</button>`).join('')}
-              </div>
-              <label class="note-box"><span class="label">Моя заметка</span>
-                <textarea class="input" data-note="${esc(q.id)}" maxlength="5000" placeholder="Дополнение к ответу, что спросил преподаватель, что не забыть…">${esc(store.note(s.id, q.id))}</textarea>
-              </label>
-            </div>
-          </details>`;
-        }).join('')}
+      <div class="tabs filter-tabs" role="tablist">
+        <button type="button" data-filter="all" class="${filter === 'all' ? 'active' : ''}">Все<span class="count">${questions.length}</span></button>
+        ${STATUSES.map(([k, label]) => `<button type="button" data-filter="${k}" class="${filter === k ? 'active' : ''}">${label}<span class="count">${count(k)}</span></button>`).join('')}
+        <button type="button" data-filter="none" class="${filter === 'none' ? 'active' : ''}">Без отметки<span class="count">${count('none')}</span></button>
+      </div>`}
+      ${bodyHTML()}
     `;
 
     app.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter; draw(); }));
+    app.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; draw(); }));
+    app.querySelectorAll('[data-all-tickets]').forEach((b) => b.addEventListener('click', () => { drawn = null; openId = null; draw(); scrollTo(0, 0); }));
     app.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
       const cur = store.questionStatus(s.id, b.dataset.q);
       store.setQuestionStatus(s.id, b.dataset.q, cur === b.dataset.set ? null : b.dataset.set);
@@ -79,8 +132,19 @@ export async function renderQuestions(app, subjectId) {
       if (d.open) openId = d.dataset.id;
       else if (openId === d.dataset.id) openId = null;
     }));
-    app.querySelector('#random')?.addEventListener('click', () => {
-      const pool = questions.filter((q) => store.questionStatus(s.id, q.id) !== 'known');
+    app.querySelectorAll('[data-draw]').forEach((b) => b.addEventListener('click', () => {
+      if (hasTickets) {
+        // Сначала билеты, где ещё не всё «знаю»; не повторяем текущий
+        const notDone = tickets.filter((t) => t.qs.some((q) => statusOf(q) !== 'known') && t.n !== drawn);
+        const pool = notDone.length ? notDone : tickets.filter((t) => t.n !== drawn);
+        const src = pool.length ? pool : tickets;
+        drawn = src[Math.floor(Math.random() * src.length)].n;
+        openId = null;
+        draw();
+        scrollTo(0, 0);
+        return;
+      }
+      const pool = questions.filter((q) => statusOf(q) !== 'known');
       const src = pool.length ? pool : questions;
       if (!src.length) return;
       const q = src[Math.floor(Math.random() * src.length)];
@@ -88,7 +152,7 @@ export async function renderQuestions(app, subjectId) {
       openId = q.id;
       draw();
       app.querySelector(`details.qa[data-id="${CSS.escape(q.id)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
+    }));
   }
 
   draw();

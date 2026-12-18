@@ -75,7 +75,7 @@ export async function renderSubject(app, id) {
     s.quizzes.some((q) => q.id === 'exam') ? `<a class="btn primary" href="#/s/${esc(s.id)}/quiz/exam">Пробный экзамен</a>` : '',
     lec ? `<a class="btn ${s.quizzes.some((q) => q.id === 'exam') ? '' : 'primary'}" href="#/s/${esc(s.id)}/lectures">Конспекты · ${lec.lectures.length}</a>` : '',
     s.quizzes.length ? `<button class="btn" type="button" data-scroll="tests">Тесты · ${s.quizzes.length}</button>` : '',
-    st.questions.total ? `<a class="btn" href="#/s/${esc(s.id)}/questions">Билеты · ${st.questions.total}</a>` : '',
+    st.questions.total ? `<a class="btn" href="#/s/${esc(s.id)}/questions">Билеты · ${s.tickets?.list?.length || st.questions.total}</a>` : '',
     st.cards.total ? `<a class="btn" href="#/s/${esc(s.id)}/cards">Карточки</a>` : '',
     plan ? `<a class="btn" href="#/s/${esc(s.id)}/weeks">План по неделям</a>` : '',
   ].filter(Boolean).join('');
@@ -108,7 +108,7 @@ export async function renderSubject(app, id) {
       <a class="sheet" href="#/s/${esc(s.id)}/questions">
         <span class="label">Билеты</span>
         <h3>Вопросы к экзамену</h3>
-        <p class="small muted">Ответы на билеты и отметки «знаю / повторить / не знаю».</p>
+        <p class="small muted">${s.tickets?.list?.length ? `${s.tickets.list.length} официальных билетов с ответами, режим «вытянуть билет».` : 'Ответы на билеты и отметки «знаю / повторить / не знаю».'}</p>
         ${st.questions.total ? progressBar(pct(st.questions.known, st.questions.total), `${st.questions.known}/${st.questions.total}`) : '<span class="small muted">Вопросов пока нет</span>'}
       </a>
       <a class="sheet" href="#/s/${esc(s.id)}/cards">

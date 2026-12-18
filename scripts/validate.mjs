@@ -132,7 +132,17 @@ if (portal) {
         if (!q.q) errors.push(`${where}/${s.questions}: вопрос ${i + 1} без текста "q"`);
         if (q.topic && !topicIds.has(q.topic)) warnings.push(`${where}/${s.questions}: вопрос ${i + 1} ссылается на несуществующую тему «${q.topic}»`);
       });
-    }
+      // Официальные билеты: { list: [{ n, q: [id вопросов] }] }
+      if (s.tickets) {
+        const ids = new Set(list.map((q, i) => String(q.id ?? i + 1)));
+        const tl = s.tickets.list;
+        if (!Array.isArray(tl) || !tl.length) errors.push(`${where}: tickets.list пуст`);
+        else tl.forEach((t) => {
+          if (!Array.isArray(t.q) || !t.q.length) errors.push(`${where}: билет ${t.n} без вопросов`);
+          else t.q.forEach((id) => { if (!ids.has(String(id))) errors.push(`${where}: билет ${t.n} ссылается на несуществующий вопрос ${id}`); });
+        });
+      }
+    } else if (s.tickets) errors.push(`${where}: есть tickets, но нет questions`);
   }
 }
 

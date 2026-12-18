@@ -551,3 +551,12 @@ details.rk.past { opacity: .6; }
 .cheat-item h2 { font-size: 1.125rem; margin: 0 0 var(--s2); }
 .cheat-item h2 a { color: var(--ink); text-decoration: none; }
 .cheat-item h2 a:hover { color: var(--primary); text-decoration: underline; }
+
+/* Официальные билеты */
+.filter-tabs { margin-bottom: var(--s4); }
+.ticket { margin-bottom: var(--s5); }
+.ticket-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); border-bottom: 2px solid var(--ink); padding-bottom: var(--s2); margin-bottom: 0; }
+.ticket-head h2 { font-size: 1.125rem; margin: 0; }
+.ok-text { color: var(--ok); }
+.drawn-bar { background: var(--sheet); border: 1px solid var(--rule); padding: var(--s4); margin-bottom: var(--s5); }
+.drawn-bar p { margin: 0 0 var(--s3); }
