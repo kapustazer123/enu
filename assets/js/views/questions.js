@@ -43,7 +43,9 @@ export async function renderQuestions(app, subjectId, params) {
         <span class="chev" aria-hidden="true">›</span>
       </summary>
       <div class="answer">
-        ${q.a ? `<div class="prose">${md(q.a)}</div>` : '<p class="small muted">Ответ ещё не добавлен — подготовьте его сами и отметьте, насколько уверенно знаете.</p>'}
+        ${q.short ? `<div class="prose short-answer">${md(q.short)}</div>
+          ${q.a ? `<details class="full-answer"><summary>Подробный ответ</summary><div class="prose">${md(q.a)}</div></details>` : ''}`
+        : q.a ? `<div class="prose">${md(q.a)}</div>` : '<p class="small muted">Ответ ещё не добавлен — подготовьте его сами и отметьте, насколько уверенно знаете.</p>'}
         ${q.topic && topicTitle[q.topic] ? `<p class="small" style="margin-top:var(--s3)"><a href="#/s/${esc(s.id)}/topic/${esc(q.topic)}">Открыть тему «${esc(topicTitle[q.topic])}»</a></p>` : ''}
         <div class="status-btns">
           ${STATUSES.map(([k, label, cls]) => `<button class="btn sm ${cls} ${st === k ? 'on' : ''}" type="button" data-set="${k}" data-q="${esc(q.id)}" aria-pressed="${st === k}">${label}</button>`).join('')}
@@ -66,6 +68,22 @@ export async function renderQuestions(app, subjectId, params) {
       </div>
       ${qs.map((q) => qaHTML(q, `${t.qs.indexOf(q) + 1}`)).join('')}
     </section>`;
+  }
+
+  const hasShort = questions.some((q) => q.short);
+  function planHTML() {
+    if (!hasTickets || drawn || view !== 'tickets') return '';
+    const left = questions.filter((q) => statusOf(q) !== 'known').length;
+    return `<details class="prep-plan" ${questions.every((q) => statusOf(q) === 'none') ? 'open' : ''}>
+      <summary><b>Как быстро подготовиться ко всем билетам</b> <span class="small muted">· 2–3 часа</span></summary>
+      <ol>
+        <li><b>Прочитать все билеты кратко</b> (≈40 мин). ${hasShort ? 'У каждого вопроса краткий ответ: тезис, 3–4 пункта и пример. Подробный — по кнопке.' : ''} Сразу отмечайте «Знаю» / «Повторить» / «Не знаю».</li>
+        <li><b>Вытянуть 8–10 билетов</b> (≈60 мин). На каждый 5 минут: напишите тезисы трёх ответов от руки, потом «Показать ответы» и сверьтесь.</li>
+        <li><b>Добить слабые</b> (≈30 мин): фильтр «Повторить» и «Не знаю» ниже. Осталось: <span class="mono">${left}</span> из ${questions.length}.</li>
+        <li><b>Утром</b> (≈15 мин): <a href="#/s/${esc(s.id)}/cheatsheet">шпаргалки лекций</a> и ещё 2–3 билета.</li>
+      </ol>
+      <p class="small muted">Схема письменного ответа: определение → 3 ключевых пункта → пример (лучше из Казахстана) → вывод одной фразой.</p>
+    </details>`;
   }
 
   function bodyHTML() {
@@ -101,6 +119,7 @@ export async function renderQuestions(app, subjectId, params) {
         ${hasTickets && s.tickets.source && !drawn ? `<p class="small muted">${esc(s.tickets.source)}</p>` : ''}
         ${drawn ? '' : `<div class="head-progress">${progressBar(pct(known, questions.length), `${known}/${questions.length}`)}</div>`}
       </div>
+      ${planHTML()}
       ${drawn ? '' : `<div class="toolbar">
         ${hasTickets ? `<div class="tabs" role="tablist">
           <button type="button" data-view="tickets" class="${view === 'tickets' ? 'active' : ''}">По билетам</button>

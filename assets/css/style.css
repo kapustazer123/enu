@@ -560,3 +560,12 @@ details.rk.past { opacity: .6; }
 .ok-text { color: var(--ok); }
 .drawn-bar { background: var(--sheet); border: 1px solid var(--rule); padding: var(--s4); margin-bottom: var(--s5); }
 .drawn-bar p { margin: 0 0 var(--s3); }
+.short-answer p { margin: 0 0 var(--s2); }
+.short-answer ul { margin: 0 0 var(--s2); padding-left: 1.1em; }
+.short-answer li { margin-bottom: 2px; }
+.full-answer { margin-top: var(--s3); border-top: 1px dashed var(--rule); padding-top: var(--s2); }
+.full-answer > summary { cursor: pointer; color: var(--primary); font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+.prep-plan { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--marker); padding: var(--s3) var(--s4); margin-bottom: var(--s5); }
+.prep-plan > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.prep-plan ol { margin: var(--s2) 0 var(--s3); padding-left: 1.3em; }
+.prep-plan li { margin-bottom: var(--s2); }
