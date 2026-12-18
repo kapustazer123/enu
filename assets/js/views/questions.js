@@ -23,6 +23,7 @@ export async function renderQuestions(app, subjectId, params) {
   let view = hasTickets ? 'tickets' : 'list';
   let drawn = null; // номер вытянутого билета
   let openId = null;
+  let showAnswers = hasTickets; // в билетах ответы раскрыты сразу
   const pn = Number(params?.get('t'));
   if (hasTickets && tickets.some((t) => t.n === pn)) drawn = pn;
 
@@ -33,7 +34,7 @@ export async function renderQuestions(app, subjectId, params) {
   function qaHTML(q, num) {
     const st = store.questionStatus(s.id, q.id);
     const stMeta = STATUSES.find(([k]) => k === st);
-    return `<details class="qa" data-id="${esc(q.id)}" ${openId === q.id ? 'open' : ''}>
+    return `<details class="qa" data-id="${esc(q.id)}" ${showAnswers || openId === q.id ? 'open' : ''}>
       <summary>
         <span class="row-num">${esc(num)}</span>
         <span class="grow"><span class="row-title" style="font-weight:500">${mdInline(q.q)}</span>${q.topic && topicTitle[q.topic] ? `<div class="row-sub">${esc(topicTitle[q.topic])}</div>` : ''}</span>
@@ -72,9 +73,10 @@ export async function renderQuestions(app, subjectId, params) {
     if (drawn) {
       const t = tickets.find((x) => x.n === drawn);
       return `<div class="drawn-bar">
-          <p class="small">Ответьте на 3 вопроса вслух или письменно, потом раскройте каждый и сверьтесь с ответом.</p>
+          <p class="small">Ответьте на 3 вопроса вслух или письменно, потом нажмите «Показать ответы» и сверьтесь.</p>
           <div class="btn-row">
-            <button class="btn sm primary" type="button" data-draw>Другой билет</button>
+            <button class="btn sm ${showAnswers ? '' : 'primary'}" type="button" data-toggle-answers>${showAnswers ? 'Скрыть ответы' : 'Показать ответы'}</button>
+            <button class="btn sm ${showAnswers ? 'primary' : ''}" type="button" data-draw>Другой билет</button>
             <button class="btn sm" type="button" data-all-tickets>Все билеты</button>
           </div>
         </div>
@@ -104,7 +106,10 @@ export async function renderQuestions(app, subjectId, params) {
           <button type="button" data-view="tickets" class="${view === 'tickets' ? 'active' : ''}">По билетам</button>
           <button type="button" data-view="list" class="${view === 'list' ? 'active' : ''}">Все вопросы подряд</button>
         </div>` : ''}
-        <button class="btn sm primary" type="button" data-draw>${hasTickets ? 'Вытянуть билет' : 'Случайный вопрос'}</button>
+        <div class="btn-row">
+          ${view === 'tickets' ? `<button class="btn sm" type="button" data-toggle-answers>${showAnswers ? 'Скрыть ответы' : 'Показать ответы'}</button>` : ''}
+          <button class="btn sm primary" type="button" data-draw>${hasTickets ? 'Вытянуть билет' : 'Случайный вопрос'}</button>
+        </div>
       </div>
       <div class="tabs filter-tabs" role="tablist">
         <button type="button" data-filter="all" class="${filter === 'all' ? 'active' : ''}">Все<span class="count">${questions.length}</span></button>
@@ -115,8 +120,9 @@ export async function renderQuestions(app, subjectId, params) {
     `;
 
     app.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter; draw(); }));
-    app.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; draw(); }));
-    app.querySelectorAll('[data-all-tickets]').forEach((b) => b.addEventListener('click', () => { drawn = null; openId = null; draw(); scrollTo(0, 0); }));
+    app.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; showAnswers = view === 'tickets'; draw(); }));
+    app.querySelectorAll('[data-toggle-answers]').forEach((b) => b.addEventListener('click', () => { showAnswers = !showAnswers; openId = null; draw(); }));
+    app.querySelectorAll('[data-all-tickets]').forEach((b) => b.addEventListener('click', () => { drawn = null; openId = null; showAnswers = true; draw(); scrollTo(0, 0); }));
     app.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
       const cur = store.questionStatus(s.id, b.dataset.q);
       store.setQuestionStatus(s.id, b.dataset.q, cur === b.dataset.set ? null : b.dataset.set);
@@ -129,6 +135,7 @@ export async function renderQuestions(app, subjectId, params) {
       ta.addEventListener('blur', () => { clearTimeout(t); if (ta.value !== store.note(s.id, ta.dataset.note)) store.setNote(s.id, ta.dataset.note, ta.value); });
     });
     app.querySelectorAll('details.qa').forEach((d) => d.addEventListener('toggle', () => {
+      if (showAnswers) return; // все и так раскрыты
       if (d.open) openId = d.dataset.id;
       else if (openId === d.dataset.id) openId = null;
     }));
@@ -140,6 +147,7 @@ export async function renderQuestions(app, subjectId, params) {
         const src = pool.length ? pool : tickets;
         drawn = src[Math.floor(Math.random() * src.length)].n;
         openId = null;
+        showAnswers = false; // сначала ответить самому
         draw();
         scrollTo(0, 0);
         return;
