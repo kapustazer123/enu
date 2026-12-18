@@ -133,8 +133,8 @@ if (portal) {
         if (q.topic && !topicIds.has(q.topic)) warnings.push(`${where}/${s.questions}: вопрос ${i + 1} ссылается на несуществующую тему «${q.topic}»`);
       });
       // Официальные билеты: { list: [{ n, q: [id вопросов] }] }
+      const ids = new Set(list.map((q, i) => String(q.id ?? i + 1)));
       if (s.tickets) {
-        const ids = new Set(list.map((q, i) => String(q.id ?? i + 1)));
         const tl = s.tickets.list;
         if (!Array.isArray(tl) || !tl.length) errors.push(`${where}: tickets.list пуст`);
         else tl.forEach((t) => {
@@ -142,6 +142,10 @@ if (portal) {
           else t.q.forEach((id) => { if (!ids.has(String(id))) errors.push(`${where}: билет ${t.n} ссылается на несуществующий вопрос ${id}`); });
         });
       }
+      if (Array.isArray(s.spheres)) s.spheres.forEach((sp) => {
+        if (!sp.id || !sp.title || !Array.isArray(sp.q)) errors.push(`${where}: тема ${sp.id || '?'} без id/title/q`);
+        else sp.q.forEach((id) => { if (!ids.has(String(id))) errors.push(`${where}: тема ${sp.id} ссылается на несуществующий вопрос ${id}`); });
+      });
     } else if (s.tickets) errors.push(`${where}: есть tickets, но нет questions`);
   }
 }

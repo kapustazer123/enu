@@ -341,5 +341,230 @@
         ]
       }
     ]
-  }
+  },
+  "spheres": [
+    {
+      "id": "basics",
+      "title": "Основы: краеведение, наследие, туристы",
+      "titleEn": "Basics: local history, heritage, heritage tourists",
+      "intro": "Определения и различия: что такое краеведение, материальное и нематериальное наследие, чем heritage tourist отличается от обычного туриста, роль общины.",
+      "terms": [
+        "local history work (kraevedenie)",
+        "tangible / intangible heritage",
+        "heritage tourism vs leisure tourism",
+        "types of heritage tourists",
+        "community"
+      ],
+      "q": [
+        "1",
+        "2",
+        "8",
+        "9",
+        "6",
+        "17"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "Аутентичность и оценка ресурсов",
+      "titleEn": "Authenticity, inventory and evaluation",
+      "intro": "Как находят, описывают и оценивают наследие: инструменты инвентаризации, аудит, критерии значимости, подлинность, хартии ICOMOS.",
+      "terms": [
+        "authenticity",
+        "Venice Charter",
+        "Nara Document",
+        "OUV",
+        "heritage resource audit",
+        "GIS",
+        "cultural landscape"
+      ],
+      "q": [
+        "5",
+        "11",
+        "12",
+        "13",
+        "14",
+        "16",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "id": "planning",
+      "title": "Планирование и стратегия",
+      "titleEn": "Strategic planning",
+      "intro": "Из чего состоит стратегический план, миссия, сценарии, участие стейкхолдеров, факторы успеха, прогноз поведения посетителей.",
+      "terms": [
+        "strategic plan",
+        "mission statement",
+        "SWOT",
+        "stakeholders",
+        "scenario planning",
+        "key success factors"
+      ],
+      "q": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "27",
+        "29"
+      ]
+    },
+    {
+      "id": "sustainability",
+      "title": "Устойчивость, нагрузка и экономика",
+      "titleEn": "Sustainability, carrying capacity, economics",
+      "intro": "Принципы устойчивого туризма, как считать допустимую нагрузку, риски коммерциализации, placemaking, финансирование.",
+      "terms": [
+        "sustainable heritage tourism",
+        "carrying capacity",
+        "LAC",
+        "commodification",
+        "Disneyfication",
+        "placemaking",
+        "revolving loan fund"
+      ],
+      "q": [
+        "3",
+        "28",
+        "30",
+        "55",
+        "69"
+      ]
+    },
+    {
+      "id": "interpretation",
+      "title": "Интерпретация и storytelling",
+      "titleEn": "Interpretation and storytelling",
+      "intro": "Самая большая тема: что такое интерпретация (Tilden), эффективное сообщение, нарратив, гиды, дети, инклюзивность, эко-музеи, цифровой storytelling.",
+      "terms": [
+        "interpretation",
+        "Tilden",
+        "TORE",
+        "narrative / storytelling",
+        "oral history",
+        "eco-museum",
+        "inclusive interpretation",
+        "guide training"
+      ],
+      "q": [
+        "7",
+        "10",
+        "15",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "65"
+      ]
+    },
+    {
+      "id": "marketing",
+      "title": "Маркетинг, бренд и продукт",
+      "titleEn": "Marketing, branding and product",
+      "intro": "Бренд территории, сегментация рынка, маркетинг-микс, фестивали, цифровые медиа и инфлюенсеры, слоганы, этика, heritage trail.",
+      "terms": [
+        "destination brand",
+        "USP",
+        "market segmentation",
+        "marketing mix (7P)",
+        "heritage trail",
+        "festivals",
+        "influencers"
+      ],
+      "q": [
+        "26",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50"
+      ]
+    },
+    {
+      "id": "legal",
+      "title": "Право и охрана наследия",
+      "titleEn": "Legal and policy frameworks",
+      "intro": "Законы и институты охраны: UNESCO, National Register, стандарты сохранения, landmark commissions, зонирование, conservation districts.",
+      "terms": [
+        "UNESCO / World Heritage",
+        "National Register of Historic Places",
+        "Secretary of the Interior's Standards",
+        "landmark commission",
+        "zoning",
+        "conservation district"
+      ],
+      "q": [
+        "51",
+        "52",
+        "53",
+        "54",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60"
+      ]
+    },
+    {
+      "id": "emotions",
+      "title": "Эмоции, память и идентичность",
+      "titleEn": "Emotions, memory and identity",
+      "intro": "Коллективная и личная память, эмоции посетителя, dark tourism, спорное наследие, ностальгия, heritage dissonance, идентичность.",
+      "terms": [
+        "collective memory",
+        "presentism",
+        "dark tourism",
+        "contested heritage",
+        "heritage dissonance",
+        "nostalgia",
+        "local identity"
+      ],
+      "q": [
+        "4",
+        "61",
+        "62",
+        "63",
+        "64",
+        "66",
+        "67",
+        "68",
+        "70"
+      ]
+    },
+    {
+      "id": "future",
+      "title": "Технологии и будущее",
+      "titleEn": "Technology and the future",
+      "intro": "AR/VR, ИИ, digital twins, влияние изменения климата, туризм наследия в 2035 году.",
+      "terms": [
+        "AR / VR",
+        "AI",
+        "digital twin",
+        "climate change",
+        "innovation"
+      ],
+      "q": [
+        "71",
+        "72",
+        "73",
+        "74",
+        "75"
+      ]
+    }
+  ]
 }

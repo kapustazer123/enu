@@ -18,12 +18,25 @@ export async function renderQuestions(app, subjectId, params) {
     .map((t) => ({ n: t.n, qs: t.q.map((id) => byId.get(String(id))).filter(Boolean) }))
     .filter((t) => t.qs.length);
   const hasTickets = tickets.length > 0;
+  // Подготовка по темам (сферам): [{ id, title, titleEn, intro, terms, q: [id] }]
+  const spheres = (s.spheres || [])
+    .map((sp) => ({ ...sp, qs: (sp.q || []).map((id) => byId.get(String(id))).filter(Boolean) }))
+    .filter((sp) => sp.qs.length);
+  const hasSpheres = spheres.length > 0;
+  // «Билет 7, вопрос 2» — чтобы в темах было видно, откуда вопрос
+  const ticketPos = new Map();
+  tickets.forEach((t) => t.qs.forEach((q, i) => ticketPos.set(String(q.id), `${t.n}.${i + 1}`)));
+  const openSpheres = new Set();
 
   let filter = 'all';
-  let view = hasTickets ? 'tickets' : 'list';
+  const VIEWS = ['spheres', 'tickets', 'list'].filter((v) => (v === 'spheres' ? hasSpheres : v === 'tickets' ? hasTickets : true));
+  let view = VIEWS[0];
+  try { const v = localStorage.getItem('qa-view'); if (VIEWS.includes(v)) view = v; } catch { /* ignore */ }
+  const ptopic = params?.get('topic');
+  if (ptopic && spheres.some((sp) => sp.id === ptopic)) { view = 'spheres'; openSpheres.add(ptopic); }
   let drawn = null; // номер вытянутого билета
   let openId = null;
-  let showAnswers = hasTickets; // в билетах ответы раскрыты сразу
+  let showAnswers = view !== 'list'; // в билетах и темах ответы раскрыты сразу
   // Язык кратких ответов: en / ru / both (рядом). Термины в русской версии — на английском.
   const hasRu = questions.some((q) => q.shortRu);
   let lang = 'both';
@@ -83,8 +96,41 @@ export async function renderQuestions(app, subjectId, params) {
     </section>`;
   }
 
+  function sphereHTML(sp, i) {
+    const qs = sp.qs.filter(passes);
+    if (!qs.length) return '';
+    const known = sp.qs.filter((q) => statusOf(q) === 'known').length;
+    return `<details class="sphere" data-sphere="${esc(sp.id)}" ${openSpheres.has(sp.id) ? 'open' : ''}>
+      <summary>
+        <span class="row-num">${i + 1}</span>
+        <span class="grow"><span class="sphere-title">${esc(sp.title)}</span>
+          <span class="row-sub">${esc(sp.titleEn || '')} · ${sp.qs.length} вопр.</span></span>
+        <span class="mono small ${known === sp.qs.length ? 'ok-text' : 'muted'}">${known}/${sp.qs.length}</span>
+        <span class="chev" aria-hidden="true">›</span>
+      </summary>
+      <div class="sphere-body">
+        ${sp.intro ? `<p class="small">${esc(sp.intro)}</p>` : ''}
+        ${sp.terms?.length ? `<p class="sphere-terms"><span class="label">Термины</span> ${sp.terms.map((t) => `<span class="tag">${esc(t)}</span>`).join(' ')}</p>` : ''}
+        ${qs.map((q) => qaHTML(q, ticketPos.get(String(q.id)) || String(q.id))).join('')}
+      </div>
+    </details>`;
+  }
+
   const hasShort = questions.some((q) => q.short);
   function planHTML() {
+    if (hasSpheres && !drawn && view === 'spheres') {
+      const order = [...spheres].sort((a, b) => b.qs.length - a.qs.length).slice(0, 3).map((sp) => `${esc(sp.title)} (${sp.qs.length})`).join(', ');
+      return `<details class="prep-plan" ${questions.every((q) => statusOf(q) === 'none') ? 'open' : ''}>
+        <summary><b>Как готовиться по темам</b> <span class="small muted">· ${spheres.length} тем вместо ${tickets.length || questions.length} билетов</span></summary>
+        <ol>
+          <li><b>Начните с больших тем</b>: ${order}. Они дают больше половины вопросов.</li>
+          <li><b>В каждой теме</b>: прочитайте вводную и термины, затем краткие ответы. Похожие вопросы отвечаются одними и теми же терминами и примерами. Отмечайте «Знаю» / «Повторить».</li>
+          <li><b>Проверьте себя</b>: «Скрыть ответы» и вспомните ответы по теме, потом «Вытянуть билет» для смешанной проверки.</li>
+          <li><b>Добейте слабые</b>: фильтр «Повторить» и «Не знаю».</li>
+        </ol>
+        <p class="small muted">Номер у вопроса — билет и вопрос в нём (7.2 = билет № 7, вопрос 2).</p>
+      </details>`;
+    }
     if (!hasTickets || drawn || view !== 'tickets') return '';
     const left = questions.filter((q) => statusOf(q) !== 'known').length;
     return `<details class="prep-plan" ${questions.every((q) => statusOf(q) === 'none') ? 'open' : ''}>
@@ -113,6 +159,10 @@ export async function renderQuestions(app, subjectId, params) {
         </div>
         ${ticketHTML(t, true)}`;
     }
+    if (view === 'spheres') {
+      const html = spheres.map((sp, i) => sphereHTML(sp, i)).join('');
+      return html || '<div class="empty">В этой категории вопросов нет.</div>';
+    }
     if (view === 'tickets') {
       const html = tickets.map((t) => ticketHTML(t)).join('');
       return html || '<div class="empty">В этой категории вопросов нет.</div>';
@@ -137,12 +187,11 @@ export async function renderQuestions(app, subjectId, params) {
         ${[['en', 'EN'], ['ru', 'RU'], ['both', 'EN + RU']].map(([k, l]) => `<button type="button" class="btn sm ${lang === k ? 'on' : ''}" aria-pressed="${lang === k}" data-lang="${k}">${l}</button>`).join('')}
       </div>` : ''}
       ${drawn ? '' : `<div class="toolbar">
-        ${hasTickets ? `<div class="tabs" role="tablist">
-          <button type="button" data-view="tickets" class="${view === 'tickets' ? 'active' : ''}">По билетам</button>
-          <button type="button" data-view="list" class="${view === 'list' ? 'active' : ''}">Все вопросы подряд</button>
+        ${VIEWS.length > 1 ? `<div class="tabs" role="tablist">
+          ${VIEWS.map((v) => `<button type="button" data-view="${v}" class="${view === v ? 'active' : ''}">${{ spheres: 'По темам', tickets: 'По билетам', list: 'Все подряд' }[v]}</button>`).join('')}
         </div>` : ''}
         <div class="btn-row">
-          ${view === 'tickets' ? `<button class="btn sm" type="button" data-toggle-answers>${showAnswers ? 'Скрыть ответы' : 'Показать ответы'}</button>` : ''}
+          ${view !== 'list' ? `<button class="btn sm" type="button" data-toggle-answers>${showAnswers ? 'Скрыть ответы' : 'Показать ответы'}</button>` : ''}
           <button class="btn sm primary" type="button" data-draw>${hasTickets ? 'Вытянуть билет' : 'Случайный вопрос'}</button>
         </div>
       </div>
@@ -160,7 +209,13 @@ export async function renderQuestions(app, subjectId, params) {
       try { localStorage.setItem('qa-lang', lang); } catch { /* ignore */ }
       draw();
     }));
-    app.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; showAnswers = view === 'tickets'; draw(); }));
+    app.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; showAnswers = view !== 'list';
+      try { localStorage.setItem('qa-view', view); } catch { /* ignore */ }
+      draw();
+    }));
+    app.querySelectorAll('details.sphere').forEach((d) => d.addEventListener('toggle', () => {
+      if (d.open) openSpheres.add(d.dataset.sphere); else openSpheres.delete(d.dataset.sphere);
+    }));
     app.querySelectorAll('[data-toggle-answers]').forEach((b) => b.addEventListener('click', () => { showAnswers = !showAnswers; openId = null; draw(); }));
     app.querySelectorAll('[data-all-tickets]').forEach((b) => b.addEventListener('click', () => { drawn = null; openId = null; showAnswers = true; draw(); scrollTo(0, 0); }));
     app.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {

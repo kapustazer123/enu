@@ -581,3 +581,15 @@ details.rk.past { opacity: .6; }
   .answer-pair { grid-template-columns: 1fr; gap: var(--s3); }
   .answer-pair > div + div { border-top: 1px dashed var(--rule); padding-top: var(--s3); }
 }
+
+/* Подготовка по темам */
+.sphere { border-bottom: 1px solid var(--rule); }
+.sphere > summary { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) 0; cursor: pointer; list-style: none; min-height: 44px; }
+.sphere > summary::-webkit-details-marker { display: none; }
+.sphere > summary .chev { transition: transform .15s; }
+.sphere[open] > summary .chev { transform: rotate(90deg); }
+.sphere-title { font-family: var(--font-serif); font-size: 1.125rem; font-weight: 600; display: block; }
+.sphere-body { padding: 0 0 var(--s4); }
+.sphere-body > p.small { margin: 0 0 var(--s2); }
+.sphere-terms { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 var(--s3); }
+.sphere-terms .tag { text-transform: none; letter-spacing: 0; font-family: var(--font-sans); }
