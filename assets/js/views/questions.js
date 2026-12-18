@@ -24,6 +24,11 @@ export async function renderQuestions(app, subjectId, params) {
   let drawn = null; // номер вытянутого билета
   let openId = null;
   let showAnswers = hasTickets; // в билетах ответы раскрыты сразу
+  // Язык кратких ответов: en / ru / both (рядом). Термины в русской версии — на английском.
+  const hasRu = questions.some((q) => q.shortRu);
+  let lang = 'both';
+  try { lang = localStorage.getItem('qa-lang') || 'both'; } catch { /* ignore */ }
+  if (!['en', 'ru', 'both'].includes(lang)) lang = 'both';
   const pn = Number(params?.get('t'));
   if (hasTickets && tickets.some((t) => t.n === pn)) drawn = pn;
 
@@ -31,19 +36,27 @@ export async function renderQuestions(app, subjectId, params) {
   const count = (st) => questions.filter((q) => statusOf(q) === st).length;
   const passes = (q) => filter === 'all' || statusOf(q) === filter;
 
+  function shortHTML(q) {
+    const en = `<div class="prose short-answer" lang="en">${md(q.short)}</div>`;
+    if (!hasRu || !q.shortRu || lang === 'en') return en;
+    const ru = `<div class="prose short-answer ru" lang="ru">${md(q.shortRu)}</div>`;
+    if (lang === 'ru') return ru;
+    return `<div class="answer-pair"><div><span class="lang-tag">EN</span>${en}</div><div><span class="lang-tag">RU · термины EN</span>${ru}</div></div>`;
+  }
+
   function qaHTML(q, num) {
     const st = store.questionStatus(s.id, q.id);
     const stMeta = STATUSES.find(([k]) => k === st);
     return `<details class="qa" data-id="${esc(q.id)}" ${showAnswers || openId === q.id ? 'open' : ''}>
       <summary>
         <span class="row-num">${esc(num)}</span>
-        <span class="grow"><span class="row-title" style="font-weight:500">${mdInline(q.q)}</span>${q.topic && topicTitle[q.topic] ? `<div class="row-sub">${esc(topicTitle[q.topic])}</div>` : ''}</span>
+        <span class="grow"><span class="row-title" style="font-weight:500">${mdInline(hasRu && lang === 'ru' && q.qRu ? q.qRu : q.q)}</span>${hasRu && lang === 'both' && q.qRu ? `<div class="row-ru">${mdInline(q.qRu)}</div>` : ''}${q.topic && topicTitle[q.topic] ? `<div class="row-sub">${esc(topicTitle[q.topic])}</div>` : ''}</span>
         ${store.note(s.id, q.id) ? '<span class="tag">заметка</span>' : ''}
         ${stMeta ? `<span class="tag ${stMeta[2]}">${stMeta[1]}</span>` : ''}
         <span class="chev" aria-hidden="true">›</span>
       </summary>
       <div class="answer">
-        ${q.short ? `<div class="prose short-answer">${md(q.short)}</div>
+        ${q.short ? `${shortHTML(q)}
           ${q.a ? `<details class="full-answer"><summary>Подробный ответ</summary><div class="prose">${md(q.a)}</div></details>` : ''}`
         : q.a ? `<div class="prose">${md(q.a)}</div>` : '<p class="small muted">Ответ ещё не добавлен — подготовьте его сами и отметьте, насколько уверенно знаете.</p>'}
         ${q.topic && topicTitle[q.topic] ? `<p class="small" style="margin-top:var(--s3)"><a href="#/s/${esc(s.id)}/topic/${esc(q.topic)}">Открыть тему «${esc(topicTitle[q.topic])}»</a></p>` : ''}
@@ -120,6 +133,9 @@ export async function renderQuestions(app, subjectId, params) {
         ${drawn ? '' : `<div class="head-progress">${progressBar(pct(known, questions.length), `${known}/${questions.length}`)}</div>`}
       </div>
       ${planHTML()}
+      ${hasRu ? `<div class="lang-switch" role="group" aria-label="Язык ответов"><span class="small muted">Ответы:</span>
+        ${[['en', 'EN'], ['ru', 'RU'], ['both', 'EN + RU']].map(([k, l]) => `<button type="button" class="btn sm ${lang === k ? 'on' : ''}" aria-pressed="${lang === k}" data-lang="${k}">${l}</button>`).join('')}
+      </div>` : ''}
       ${drawn ? '' : `<div class="toolbar">
         ${hasTickets ? `<div class="tabs" role="tablist">
           <button type="button" data-view="tickets" class="${view === 'tickets' ? 'active' : ''}">По билетам</button>
@@ -139,6 +155,11 @@ export async function renderQuestions(app, subjectId, params) {
     `;
 
     app.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter; draw(); }));
+    app.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+      lang = b.dataset.lang;
+      try { localStorage.setItem('qa-lang', lang); } catch { /* ignore */ }
+      draw();
+    }));
     app.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; showAnswers = view === 'tickets'; draw(); }));
     app.querySelectorAll('[data-toggle-answers]').forEach((b) => b.addEventListener('click', () => { showAnswers = !showAnswers; openId = null; draw(); }));
     app.querySelectorAll('[data-all-tickets]').forEach((b) => b.addEventListener('click', () => { drawn = null; openId = null; showAnswers = true; draw(); scrollTo(0, 0); }));

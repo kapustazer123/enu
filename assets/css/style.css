@@ -569,3 +569,15 @@ details.rk.past { opacity: .6; }
 .prep-plan > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
 .prep-plan ol { margin: var(--s2) 0 var(--s3); padding-left: 1.3em; }
 .prep-plan li { margin-bottom: var(--s2); }
+
+/* Краткие ответы EN + RU рядом */
+.row-ru { color: var(--ink-2); font-size: .9375rem; margin-top: 2px; }
+.lang-switch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
+.lang-switch .btn.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.answer-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
+.answer-pair > div { min-width: 0; }
+.lang-tag { display: inline-block; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--ink-2); border: 1px solid var(--rule); padding: 1px 6px; margin-bottom: var(--s2); }
+@media (max-width: 820px) {
+  .answer-pair { grid-template-columns: 1fr; gap: var(--s3); }
+  .answer-pair > div + div { border-top: 1px dashed var(--rule); padding-top: var(--s3); }
+}
